@@ -29,6 +29,7 @@ h1{font-size:27px;line-height:1.25;margin:0 0 6px}
 dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:9px 10px}
 dt{font-weight:700;color:var(--dim)}dd{margin:0}
 dd ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 8px}dd li{border:1px solid var(--line);border-radius:7px;padding:1px 9px}dd li b{white-space:nowrap}
+dd li:has(input){padding:0}dd label{display:flex;align-items:center;gap:7px;min-height:38px;padding:3px 10px 3px 8px;cursor:pointer}dd input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ord)}dd li:has(:checked){color:var(--dim);background:light-dark(#eef3f2,#16302f)}dd li:has(:checked) span{text-decoration:line-through}#cnt{font-weight:700}#cnt.k{color:light-dark(#17633a,#7fd3a2)}
 .tn{color:var(--ord)}dd.tn{font-weight:700}.bd{color:var(--bad)}
 #nav{display:grid;grid-template-columns:1fr auto auto 1.5fr;gap:8px;padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 #next{background:var(--or);border-color:var(--or);color:#1b1206;font-weight:700;font-size:19px}
@@ -59,13 +60,27 @@ const mv=(re,from,t=0,d=1.2,o={})=>({re,from,t,d,...o}),sc=(re,from,t=0,d=2.4,o=
 const N=(a,k)=>a.map(v=>v*k);
 const M6=(k,a,t=0)=>[mv(`M6x16_(${k})$|Washer_(${k})a`,N(a,-70),t,1),mv(`Washer_(${k})b`,N(a,45),t+.4,1),sc(`LockNut_(${k})$`,N(a,60),t+.8,2.4)];
 const DN=[0,0,-1],UP=[0,0,1],RT=[1,0,0],LT=[-1,0,0],FR=[0,-1,0],BK=[0,1,0];
-const CH=['先学三件事','装铁架','背面的零件','三个滤瓶','台面上的零件','接水管','接电线','接自来水','冲活性炭','接最后三根管','开机试水','装屏幕','放进柜子'];
+const CH=['开工前准备','装铁架','背面的零件','三个滤瓶','台面上的零件','接水管','接电线','接自来水','冲活性炭','接最后三根管','开机试水','装屏幕','放进柜子'];
 const PUMPG='Ref_Pump_|Ref_PumpRubber|Fit_PumpIn|Fit_PumpOut';
 const ROG='X_RO|X_Mem|Fit_RO_';
-const BOLT={m6:'M6×16 外六角螺丝',n6:'M6 防松螺母',w6:'M6 垫片',st:'ST4.8×16 自攻螺丝',w15:'ø15 大垫片',m5:'M5×25 螺丝',n5:'M5 防松螺母',m4:'M4 螺丝',n4:'M4 防松螺母',m3:'M3 螺丝',n3:'M3 螺母'};
+const BOLT={m6:'M6×16 外六角螺丝',n6:'M6 防松螺母',w6:'M6 垫片',st:'ST4.8×16 自攻螺丝',w15:'ø15 大垫片',m5:'M5×25 螺丝',n5:'M5 防松螺母',m4:'M4×12 螺丝',m4L:'M4×20 螺丝',mv:'进水阀的脚螺丝',n4:'M4 防松螺母',m3:'M3×10 螺丝',n3:'M3 螺母',m3n:'M3×12 尼龙螺丝',n3n:'M3 尼龙螺母',col:'4 mm 高的 M3 尼龙柱'};
 const S=[
+{c:0,t:'检查材料',d:'东西全部摆出来，一样一样数。有了就点一下打勾，下次打开还记得。',every:1,all:1,
+ look:'电源和进水阀上都写着 24V。滤瓶和膜壳里的黑胶圈都在。铁板的孔没有被漆堵住。RO 膜先别拆包装。',
+ miss:'缺一样就先别开工。只有屏幕那几样可以后补。铁架没有零件 3，是设计时取消了，不是漏发。',
+ chk:[
+ ['铁架',[['零件 1 台面',1],['零件 2 背板',1],['零件 4 底盘',1],['零件 5 撑条','左右各 1'],['橡胶脚 ø30×6',4],['护边胶条','约 60 cm'],['玻璃胶',1]]],
+ ['滤瓶滤芯',[['滤瓶（盖子 + 瓶子）',3],['5 μm PP 棉',1],['EP-10 活性炭',1],['1 μm PP 棉',1],['1812 膜壳',1],['RO 膜',1],['后置椰壳炭 T33（带 2 个弯头）',1]]],
+ ['带电的',[['增压泵（带 2 个弯头）',1],['24V 电源',1],['24V 进水阀',1],['高压开关',1],['低压开关',1],['UV 杀菌器（带电源盒）',1],['24V 接线盒',1],['DC 母座 5.5×2.5',1],['2A 保险丝和保险丝座',1],['2 孔端子',2],['5 孔端子',2],['4.8 插簧线',4],['6.3 插簧线',2],['1N5408 二极管',2],['红线、黑线','各 1 卷']]],
+ ['水管接头',[['2 分水管','10 米'],['2 分三通',3],['2 分直通',2],['滤瓶对丝',2],['2 分外牙弯头（滤瓶用）',2],['1 分外牙弯头（膜壳用）',3],['逆止阀',1],['废水比 450CC',1],['漏水保护器',1],['4 分三通球阀',1],['M11 转 2 分接头',1],['生料带','1 卷'],['扎带','1 包']]],
+ ['大件',[['压力桶（带蓝手柄球阀）',1],['科勒 45406 龙头',1],['压力表（带支架、2 颗长螺丝、弯头）',1]]],
+ ['卡扣',[['ø53 卡扣（后置炭）',2],['1812 膜壳卡扣',2],['ø23 卡扣（UV）',2]]],
+ ['屏幕',[['单片机屏幕一体板',1],['屏幕板',1],['后盖',1],['USB 线和 5V 充电头',1]]],
+ ['工具',[['10 mm 扳手',2],['8 mm 扳手',1],['7 mm 扳手（拧 M4 螺母）',1],['活动扳手',1],['十字螺丝刀','大、小各 1'],['小一字螺丝刀',1],['剥线钳',1],['管剪或新刀片',1],['滤瓶扳手',1],['膜壳扳手（膜壳送）',1],['卷尺、记号笔、美工刀','各 1'],['脸盆、纸巾、1 升瓶子','试水用']]],
+ ['螺丝',[['螺丝、螺母、垫片','下一步对着图数']]]],
+ cam:[-.5,.26,1650,[290,170,330]],spinCam:1,a:[],lab:[['Ref_Bowl_PP5','三个滤瓶'],['X_ROTube','RO 膜壳'],['Ref_T33','后置炭'],['X_Tank$','压力桶'],['Ref_Gauge_YCDT60','压力表'],['6_Screen','屏幕']]},
 {c:0,t:'认螺丝',d:'记住一条就够：眼睛对着你正在拧的那一头，顺时针是拧紧，逆时针是拧松。',svg:'screws',
- use:[['m6',18],['n6',18],['w6',46],['st',12],['w15',20],['m5',4],['n5',4],['m4',8],['n4',8],['m3',8]],tool:'10 mm 扳手 2 把、8 mm 扳手、十字螺丝刀、美工刀、卷尺、记号笔',ok:'把螺丝按图分成 5 小堆，用一堆少一堆。'},
+ tick:1,use:[['m6',18],['n6',18],['w6',46],['st',12],['w15',20],['m5',4],['n5',4],['m4',6],['m4L',2],['n4',8],['mv','4 颗，照阀脚的孔配'],['m3',4],['n3',4],['m3n',4],['n3n',4],['col',4]],ok:'数一样点一样。按图分成 5 小堆，用一堆少一堆。',no:'小螺丝容易掉，M3、M4 和自攻螺丝多备几颗。'},
 {c:0,t:'缠生料带',d:'塑料螺纹接头，拧之前都先缠 6～8 圈生料带。水管插的那种快接口不用缠。',svg:'tape',
  use:[['生料带','1 卷']],turn:'螺纹那头对着自己，顺时针缠。这样拧进去时带子不会被推开。',ok:'带子绷紧、贴在螺纹里，最前面空出一圈牙。',no:'拧过头不要往回退，退了就会漏。拆下来，刮掉旧带子重新缠。'},
 {c:0,t:'剪管和插管',d:'水管剪平，画一条 15 mm 的线，插到线看不见为止。图里蓝色是自来水、绿色是净水、灰色是废水，只是为了好认，你用的是同一卷管。',svg:'push',
@@ -86,13 +101,13 @@ const S=[
 {c:1,t:'打胶、装护边条',d:'底盘四个角的缝打上玻璃胶，过水管的 4 个孔装上护边条。',use:[['玻璃胶',1],['护边胶条','约 60 cm']],turn:'不用拧。',ok:'胶放一天干透，倒一杯水进底盘，不漏就行。',no:'护边条别省。铁边会把水管磨破。',
  cam:[-.45,.75,1050,[195,170,210]],a:[mv('X_Seal',[0,0,90],.3,1.2),mv('X_Trim\\d',[0,0,60],1.2,1.1),mv('X_TrimB',[0,-60,0],1.8,1.1)],lab:[['X_Seal2','四个角打胶'],['X_Trim2','护边条'],['X_TrimB1','护边条']]},
 
-{c:2,t:'台面上先装 4 个卡扣',d:'前面 2 个小的夹后置炭，后面 2 个大的夹 RO 膜壳。',use:[['ø53 卡扣',2],['1812 膜壳卡扣',2],['m4','2 颗长、2 颗短'],['n4',4],['M6 垫片（垫高用）',10]],tool:'十字螺丝刀，下面用小扳手卡住螺母',turn:'对着螺丝头看，顺时针。卡扣不晃就停。',ok:'4 个卡扣开口都朝上。',no:'后面 2 个大卡扣要垫高约 8 mm（每个叠 5 片 M6 垫片），螺丝用 M4×20。膜壳的盖子比管子粗，不垫会顶住台面。',
+{c:2,t:'台面上先装 4 个卡扣',d:'前面 2 个小的夹后置炭，后面 2 个大的夹 RO 膜壳。',use:[['ø53 卡扣',2],['1812 膜壳卡扣',2],['m4',2],['m4L',2],['n4',4],['M6 垫片（垫高用）',10]],tool:'十字螺丝刀，下面用小扳手卡住螺母',turn:'对着螺丝头看，顺时针。卡扣不晃就停。',ok:'4 个卡扣开口都朝上。',no:'后面 2 个大卡扣要垫高约 8 mm（每个叠 5 片 M6 垫片），螺丝用 M4×20。膜壳的盖子比管子粗，不垫会顶住台面。',
  cam:[-.4,.75,760,[195,170,390]],a:[mv('Ref_ClipT33',[0,0,90],.2,1.1),mv('Ref_ClipRO',[0,0,110],.2,1.1),sc('X_M4_(RO|T33)',[0,0,150],1.2,2.4),mv('X_M4Nut_(RO|T33)',[0,0,-50],1.2,1.2)],lab:[['Ref_ClipT33_125','ø53 小卡扣'],['Ref_ClipRO_125','膜壳大卡扣'],['X_M4_RO2','M4 螺丝']]},
 {c:2,t:'水泵拧上两个弯头',d:'拔掉泵头两边的红塞子，拧上跟泵送的两个弯头。',use:[['增压泵',1],['泵送的弯头',2],['生料带','各 6～8 圈']],turn:'对着泵的接口看，顺时针。用手拧紧，再用扳手加四分之一圈。',ok:'两个弯头的出口朝同一边，都背对电机。',no:'先看泵头上的箭头：水从哪边进、哪边出，用笔写上“进”“出”。',solo:1,
  cam:[Math.PI-.5,.25,470,[222,205,112]],a:[mv('Ref_Pump',[0,0,0],0,.1),sc('Fit_PumpIn',[0,0,-80],.5,2.6,{c:[272,210,70]}),sc('Fit_PumpOut',[0,0,80],.9,2.6,{c:[272,210,150]})],lab:[['Ref_Pump_','增压泵'],['Fit_PumpIn','进水弯头'],['Fit_PumpOut','出水弯头']]},
 {c:2,t:'水泵装到背板后面',d:'泵横着放，螺丝从后面穿过软垫和背板，螺母在前面拧。',use:[['m5',4],['w15',8],['n5',4]],tool:'十字螺丝刀 + 8 mm 扳手',turn:'十字刀顶住螺丝头，对着前面的螺母看，顺时针。',ok:'“进”的那头朝下，“出”的那头朝上。软垫还是鼓的。',no:'软垫压扁就是拧过头了，泵会很吵。螺丝头和螺母下面各放一片大垫片。',
  cam:[Math.PI-.75,.3,640,[205,190,110]],a:[mv(PUMPG,[0,150,0],.2,1.3),mv('PumpWasher_\\da|PumpBolt',[0,230,0],.9,1.5),mv('PumpWasher_\\db',[0,-50,0],1.8,1),sc('PumpLockNut',[0,-70,0],2.2,2.6)],lab:[['Ref_Pump_','增压泵'],['PumpBolt_M5x25_3','M5×25 螺丝'],['PumpWasher_1a','ø15 大垫片'],['PumpLockNut_M5_1','螺母在前面']]},
-{c:2,t:'装进水阀',d:'阀的 4 只脚贴在背板后面，螺丝从前面穿过来拧进脚里。',use:[['24V 进水阀',1],['阀的脚螺丝',4]],tool:'十字螺丝刀',turn:'对着螺丝头看，顺时针。塑料脚，拧到贴紧就停。',ok:'站在背后看，“进水口”在左边，出水口在右边。',no:'这 4 颗螺丝按阀脚上的孔来配，孔距是 25 mm。装反了没有水。',
+{c:2,t:'装进水阀',d:'阀的 4 只脚贴在背板后面，螺丝从前面穿过来拧进脚里。',use:[['24V 进水阀',1],['mv',4]],tool:'十字螺丝刀',turn:'对着螺丝头看，顺时针。塑料脚，拧到贴紧就停。',ok:'站在背后看，“进水口”在左边，出水口在右边。',no:'这 4 颗螺丝按阀脚上的孔来配，孔距是 25 mm。装反了没有水。',
  cam:[Math.PI-.55,-.12,430,[105,185,325]],a:[mv('Ref_InletValve',[0,110,0],.2,1.2),sc('X_M4_Valve',[0,-70,0],1.3,2.4)],lab:[['Ref_InletValve','进水阀'],[[124,190,335],'进水口'],[[62,190,335],'出水口']]},
 {c:2,t:'装 UV 杀菌灯',d:'先锁 2 个小卡扣，再把灯管按进去，两头各插一个直通接头。',use:[['ø23 卡扣',2],['m4',2],['n4',2],['UV 杀菌器',1],['2 分直通',2]],tool:'十字螺丝刀',turn:'对着螺丝头看，顺时针。灯不用拧，按进去“咔”一声。',ok:'站在背后看，灯的进水口在左边，出水口在右边。',no:'别拆开看灯，紫外线伤眼睛。',
  cam:[Math.PI-.4,.1,520,[195,180,258]],a:[mv('X_ClipUV',[0,70,0],.2,1),sc('X_M4_UV',[0,100,0],.8,2),mv('X_M4Nut_UV',[0,-50,0],.8,1.2),mv('Ref_UV_136',[0,120,0],2.9,1),mv('Fit_UV_CouplerR',[70,0,0],3.9,.9),mv('Fit_UV_CouplerL',[-70,0,0],3.9,.9)],lab:[['Ref_UV_136','UV 杀菌器'],['Fit_UV_CouplerR','进水端'],['Fit_UV_CouplerL','出水端']]},
@@ -192,9 +207,9 @@ const S=[
 {c:10,t:'看 UV 灯、量流速',d:'龙头开到最大，看 UV 电源盒的绿灯亮不亮，再量接 1 升水要几秒。',use:[['1 升瓶子',1],['手机秒表',1]],turn:'流得太快，就把压力桶蓝手柄关小一点。',ok:'绿灯亮。接 1 升水用 30 秒以上。',no:'流太快，UV 来不及杀菌。绿灯不亮，先查 UV 插头，再查水流方向。',flow:['D4_','E1','E2','E3'],all:1,rev:['D4_'],
  ghost:'X_Drain',cam:[Math.PI-.05,.2,1600,[260,250,360]],a:[],lab:[['Ref_UV_Power','绿灯要亮'],[[235,430,690],'接 1 升水'],['X_TankLever','太快就关小']]},
 
-{c:11,t:'板子装到屏幕板上',d:'单片机贴在黑色屏幕板背面，中间垫 4 个小柱子，屏幕从窗口露出来。',use:[['屏幕板',1],['m3','4 颗，尼龙 ×12'],['4 mm 尼龙柱',4],['尼龙螺母',4]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。尼龙螺丝很软，手感紧了就停。',ok:'屏幕能摸得到，四周没有压住。',no:'屏幕板要等单片机到货、量过尺寸再切。没到就先跳过，机器照样能用。',solo:1,
+{c:11,t:'板子装到屏幕板上',d:'单片机贴在黑色屏幕板背面，中间垫 4 个小柱子，屏幕从窗口露出来。',use:[['屏幕板',1],['m3n',4],['col',4],['n3n',4]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。尼龙螺丝很软，手感紧了就停。',ok:'屏幕能摸得到，四周没有压住。',no:'屏幕板要等单片机到货、量过尺寸再切。没到就先跳过，机器照样能用。',solo:1,
  cam:[Math.PI+.6,.25,330,[336,5,424]],a:[mv('6_Screen',[0,0,0],0,.1),mv('X_M3Nylon_',[0,-50,0],.2,1.1),mv('Fit_Spacer',[0,50,0],.8,1),mv('Ref_LCD|Ref_Nice',[0,80,0],1.6,1.1),sc('X_M3NylonNut',[0,90,0],2.6,2.2)],lab:[['6_Screen','屏幕板'],['Fit_Spacer4','尼龙柱'],['Ref_Nice','单片机'],['X_M3NylonNut_1','尼龙螺母']]},
-{c:11,t:'屏幕板锁到面板上',d:'从前面盖住方口，4 颗 M3×10 锁住，后面罩上盒子，USB 线从台面长孔下去。',use:[['m3','4 颗，×10'],['n3',4],['后盖',1],['USB 线和 5V 充电头',1]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。',ok:'屏幕是正的，USB 线走右后角，没有搭在水管接头上。',no:'后盖一定要罩，挡水。屏幕只负责提醒，不接水泵和阀。',
+{c:11,t:'屏幕板锁到面板上',d:'从前面盖住方口，4 颗 M3×10 锁住，后面罩上盒子，USB 线从台面长孔下去。',use:[['m3',4],['n3',4],['后盖',1],['USB 线和 5V 充电头',1]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。',ok:'屏幕是正的，USB 线走右后角，没有搭在水管接头上。',no:'后盖一定要罩，挡水。屏幕只负责提醒，不接水泵和阀。',
  cam:[.12,.22,620,[310,60,415]],ghost:'X_Drain|X_Counter|X_Faucet|X_Tank|X_Hose|X_Angle|X_Tee',a:[mv('6_Screen|X_M3Nylon|Fit_Spacer|Ref_LCD|Ref_Nice',[0,-130,0],.2,1.4),mv('M3Nut',[0,40,0],1.4,.9),sc('X_M3Plate',[0,-120,0],1.6,2.2),mv('Ref_USB_Plug',[-60,0,0],3.6,.8),mv('Ref_BackCover',[0,60,0],4.2,1),gr('Tube_USB',4.6,1.4)],lab:[['6_Screen','屏幕板'],['X_M3Plate_2','M3×10 螺丝'],['Tube_USB','USB 线']]},
 
 {c:12,t:'推进柜子',d:'确定一滴不漏，再推进柜子左边，压力桶放右边。',turn:'推的时候托住底盘，别拽水管，也别按台面。',ok:'后面的水管没有折住。插座在高处，插头干燥。',no:'装满水快 20 公斤，两个人抬。要拉出来修，先关水拔电。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
@@ -207,9 +222,9 @@ const FIX=[['快接口滴水','关水拔电。按住小环拔出水管，切掉 
 // 平面图：认螺丝、生料带、插管、接线
 const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`,R=(x,y,w,h,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${o}/>`;
 const SVG={
-screws(){const k=3.6,row=[['M6×16 外六角','10 mm 扳手','装铁架 18 颗',6,16,4,10,'hex'],['ST4.8×16','十字刀','自攻，吊滤瓶盖 12 颗',4.8,16,3.7,9.5,'st'],['M5×25','十字刀 + 8 mm 扳手','装水泵 4 颗',5,25,4,9.5,'pan'],['M4','十字刀，长短看位置','卡扣、接线盒 8 颗',4,14,2.6,8,'pan'],['M3','小十字刀','屏幕 8 颗',3,10,1.8,5.6,'pan']];
+screws(){const k=3.6,row=[['M6×16 外六角','10 mm 扳手','装铁架 18 颗',6,16,4,10,'hex'],['ST4.8×16','十字刀','自攻，吊滤瓶盖 12 颗',4.8,16,3.7,9.5,'st'],['M5×25','十字刀 + 8 mm 扳手','装水泵 4 颗',5,25,4,9.5,'pan'],['M4','十字刀','×12 有 6 颗，×20 有 2 颗',4,14,2.6,8,'pan'],['M3','小十字刀','×10 金属 4 颗，×12 尼龙 4 颗',3,10,1.8,5.6,'pan']];
  let y=6,o='';row.forEach(([n,t,u,d,L,h,D,ty])=>{const H=D*k/2,cy=y+30,x=16,x2=x+h*k,x3=x2+L*k;let th='';for(let i=x2+4;i<x3-(ty==='st'?6:1);i+=ty==='st'?7:4)th+=`<path d="M${i} ${cy-d*k/2}l3 ${d*k}" class="ln"/>`;
-  o+=R(8,y-2,384,66,'rx="8" class="card"')+R(x2,cy-d*k/2,L*k-(ty==='st'?10:0),d*k,'class="mt"')+(ty==='st'?`<path d="M${x3-10} ${cy-d*k/2}L${x3+4} ${cy}L${x3-10} ${cy+d*k/2}z" class="mt"/>`:'')+th+(ty==='hex'?R(x,cy-H,h*k,2*H,'class="mt"')+`<path d="M${x} ${cy-H/2.1}h${h*k}M${x} ${cy+H/2.1}h${h*k}" class="ln"/>`:`<path d="M${x2} ${cy-H}Q${x-2} ${cy-H} ${x-2} ${cy}T${x2} ${cy+H}z" class="mt"/>`)
+  o+=R(8,y-2,384,66,'rx="8" class="card"')+R(x2,cy-d*k/2,L*k-(ty==='st'?10:0),d*k,'class="mt"')+(ty==='st'?`<path d="M${x3-10} ${cy-d*k/2}L${x3} ${cy-d*k/4}V${cy+d*k/4}L${x3-10} ${cy+d*k/2}z" class="mt"/>`:'')+th+(ty==='hex'?R(x,cy-H,h*k,2*H,'class="mt"')+`<path d="M${x} ${cy-H/2.1}h${h*k}M${x} ${cy+H/2.1}h${h*k}" class="ln"/>`:`<path d="M${x2} ${cy-H}Q${x-2} ${cy-H} ${x-2} ${cy}T${x2} ${cy+H}z" class="mt"/>`)
   +T(150,y+24,n,'class="b"')+T(150,y+48,u)+T(384,y+24,t,'text-anchor="end" class="s"')
   +(ty==='hex'?`<path d="M${318} ${y+42}l5-8h10l5 8l-5 8h-10z" class="mt"/>`+`<circle cx="360" cy="${y+42}" r="10" class="mt"/><circle cx="360" cy="${y+42}" r="4.5" class="card"/>`:'');y+=70});
  o+=R(8,356,384,40,'rx="8" class="card"')+T(150,382,'顺时针 = 拧紧','class="a b"')+`<g class="spin" style="transform-origin:78px 376px"><path d="M78 362a14 14 0 1 1-13 9" class="ar"/><path d="M58 377l5-11l9 9z" class="af"/></g>`;return o},
@@ -249,22 +264,26 @@ wire(n){const W=[[2,'M102 107C124 107 106 47 128 47','r'],[2,'M222 47H262','r'],
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 S.push({c:12,t:'出问题怎么办',d:'先关水、再拔电，然后对着下面找。',fix:1,all:1,cam:[Math.PI-.5,.3,1300,[195,180,240]],a:[],spinCam:1,lab:[]});
 let cur=0,time=0,play=true,auto=false,last=0,ready=null;
-const useLi=([a,n])=>{const nm=BOLT[a]||a;return `<li>${esc(nm)}${n===undefined?'':typeof n==='number'?` <b>× ${n}</b>`:`，<b>${esc(n)}</b>`}</li>`};
+let TK={};try{TK=JSON.parse(localStorage.getItem('ro-tick'))||{}}catch{}
+const useLi=([a,n],tk)=>{const nm=BOLT[a]||a,h=`${esc(nm)}${n===undefined?'':typeof n==='number'?` <b>× ${n}</b>`:`，<b>${esc(n)}</b>`}`;return tk?`<li><label><input type="checkbox" data-k="${esc(nm)}"${TK[nm]?' checked':''}><span>${h}</span></label></li>`:`<li>${h}</li>`};
+const ul=(a,tk)=>'<ul>'+a.map(x=>useLi(x,tk)).join('')+'</ul>';
+const cnt=()=>{const c=$('cnt'),a=[...document.querySelectorAll('#dl input')],n=a.filter(x=>x.checked).length;if(c){c.textContent=n===a.length?`${n} 样全齐了`:`${n} / ${a.length} 样`;c.className=n===a.length?'k':''}};
+$('dl').addEventListener('change',e=>{const k=e.target.dataset.k;if(e.target.checked)TK[k]=1;else delete TK[k];try{localStorage.setItem('ro-tick',JSON.stringify(TK))}catch{}cnt()});
 CH.forEach((c,k)=>$('ch').add(new Option(`${k+1}. ${c}`,k)));
 $('fix').innerHTML='<dl>'+FIX.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
 function text(){const s=S[cur],row=(k,v,c='')=>v?`<dt class="${c}">${k}</dt><dd class="${c}">${v}</dd>`:'';
  $('t').textContent=s.t;$('say').textContent=s.d;$('ch').value=s.c;$('no').textContent=`第 ${cur+1} / ${S.length} 步`;document.querySelector('#bar i').style.width=(cur+1)/S.length*100+'%';
- $('dl').innerHTML=row('拿什么',s.use&&'<ul>'+s.use.map(useLi).join('')+'</ul>')+row('工具',esc(s.tool||''))+row('往哪拧',esc(s.turn||''),'tn')+row('装好这样',esc(s.ok||''))+row('小心',esc(s.no||''),'bd');
+ const tk=s.chk||s.tick;$('dl').innerHTML=(tk?row('已对好','<span id="cnt" role="status"></span>'):'')+row('看一眼',esc(s.look||''))+row('缺东西',esc(s.miss||''),'bd')+(s.chk||[]).map(g=>row(esc(g[0]),ul(g[1],1))).join('')+row('拿什么',s.use&&ul(s.use,s.tick))+row('工具',esc(s.tool||''))+row('往哪拧',esc(s.turn||''),'tn')+row('装好这样',esc(s.ok||''))+row('小心',esc(s.no||''),'bd');cnt();
  $('fix').style.display=s.fix?'block':'none';$('txt').scrollTop=0;$('b-prev').disabled=!cur;$('next').disabled=cur===S.length-1;
  const f=s.svg?SVG[s.svg]():s.wire?SVG.wire(s.wire):'';$('fl').innerHTML=f?`<svg viewBox="0 0 400 400" ${s.wire?'id="wire"':''} role="img" aria-label="${esc(s.t)}">${s.wire&&s.wire!==1&&s.wire!==7?R(2,2,396,396,'rx="10" class="card"'):''}${f}</svg>`:'';
  cv.style.visibility=f?'hidden':'';$('vb').style.display=f?'none':'';note.style.display=f?'none':''}
-function go(k,save=1){cur=Math.max(0,Math.min(S.length-1,k));time=0;text();ready&&ready();setPlay(true);if(save){try{localStorage.setItem('ro-step',cur)}catch{}try{history.replaceState(null,'','#step-'+(cur+1))}catch{}}}
+function go(k,save=1){cur=Math.max(0,Math.min(S.length-1,k));time=0;text();ready&&ready();setPlay(true);if(save){try{localStorage.setItem('ro-step2',cur)}catch{}try{history.replaceState(null,'','#step-'+(cur+1))}catch{}}}
 function setPlay(p){play=p;$('b-play').textContent=p?'暂停':'播放'}
 $('next').onclick=()=>go(cur+1);$('b-prev').onclick=()=>go(cur-1);$('ch').onchange=e=>go(S.findIndex(s=>s.c==e.target.value));
 $('b-play').onclick=()=>setPlay(!play);$('b-auto').onclick=()=>{auto=!auto;$('b-auto').setAttribute('aria-pressed',auto);if(auto)setPlay(true)};
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();setPlay(!play)}});
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&!/^(BUTTON|INPUT)$/.test(e.target.tagName)){e.preventDefault();setPlay(!play)}});
 addEventListener('hashchange',()=>{const m=/^#step-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1,0)});
-{const m=/^#step-(\d+)$/.exec(location.hash);let k=window.claude?.hot?.data?.k;if(k==null&&m)k=+m[1]-1;if(k==null)try{k=+localStorage.getItem('ro-step')||0}catch{}go(k||0,0)}
+{const m=/^#step-(\d+)$/.exec(location.hash);let k=window.claude?.hot?.data?.k;if(k==null&&m)k=+m[1]-1;if(k==null)try{const a=localStorage.getItem('ro-step2'),b=+localStorage.getItem('ro-step');k=a!=null?+a:b?b+1:0}catch{}go(k||0,0)}
 window.claude?.hot?.snapshot?.(()=>({k:cur}));
 // ---------- 三维 ----------
 (async()=>{
@@ -307,7 +326,7 @@ function build(s){const A=new Map(),rings=[];let end=0;for(const a of s.a||[]){c
   if(a.d)end=Math.max(end,t+a.d);x.t0=x.keys[0][0];A.set(k,x);
   if(a.ring&&(!a.ringRe||new RegExp(a.ringRe).test(p.n))){const u=x.ax,ext=Math.abs(dot(u,p.sz)),r0=[0,1,2].filter(i=>Math.abs(u[i])<.5).map(i=>p.sz[i]);rings.push({x,at:add(x.c.map((v,i)=>Math.abs(u[i])>.5?p.ct[i]:v),u,-(ext/2+Math.min(14,4+ext*.3))),r:Math.min(74,Math.max(...r0)/2+Math.max(4,Math.max(...r0)*.12)),u})}})}
  return{A,rings,end:Math.max(end,1)}}
-const hid=S.map(s=>new Set(s.ghost?find(s.ghost):[])),done=[],B=S.map(build);{const set=new Set();S.forEach((s,i)=>{done.push(new Set(set));if(!s.solo||s.keep)B[i].A.forEach((_,k)=>{if(!s.temp||!PT[k].n.startsWith(s.temp))set.add(k)});if(s.temp)find(s.temp).forEach(k=>done[i].delete(k))})}
+const hid=S.map(s=>new Set(s.ghost?find(s.ghost):[])),done=[],B=S.map(build);{const set=new Set();S.forEach((s,i)=>{done.push(new Set(set));if(!s.solo||s.keep)B[i].A.forEach((_,k)=>{if(!s.temp||!PT[k].n.startsWith(s.temp))set.add(k)});if(s.temp)find(s.temp).forEach(k=>done[i].delete(k))});S.forEach((s,i)=>{if(s.every)done[i]=done[S.length-1]})}
 const at=(x,t)=>{const K=x.keys;let o=K[0].slice(1);for(let i=1;i<K.length;i++)if(t>=K[i-1][0]){const e0=(t-K[i-1][0])/Math.max(.001,K[i][0]-K[i-1][0]),e=x.lin&&i===2?Math.min(1,Math.max(0,e0)):ez(e0);o=[0,1,2].map(j=>K[i-1][j+1]+(K[i][j+1]-K[i-1][j+1])*e)}return o};
 const mat=(x,t)=>{const o=at(x,t);if(!x.ax||!x.tn)return o[0]||o[1]||o[2]?[1,0,0,0,0,1,0,0,0,0,1,0,...o,1]:I4;const u=Math.min(1,Math.max(0,(t-x.st[0])/(x.st[1]-x.st[0])));return rot(x.ax,-x.tn*2*Math.PI*(1-u),x.c,o)};
 // ---------- 相机 ----------

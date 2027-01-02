@@ -43,7 +43,7 @@ svg text{font:600 16px "Microsoft YaHei","PingFang SC",sans-serif;fill:#10282b}s
 .ar{fill:none;stroke:#ff8a2b;stroke-width:6;stroke-linecap:round}.ar.k{stroke:#10282b}.af{fill:#ff8a2b}.ring{fill:#c9d3d5;stroke:#33474b;stroke-width:1.5}.mk{stroke:#d92a1c;stroke-width:4}
 .spin{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@keyframes tp{0%{transform:scaleX(.03)}75%,100%{transform:none}}
 .slide{animation:sl 3.6s ease-in-out infinite}@keyframes sl{0%,12%{transform:translateX(-46px)}55%,72%{transform:translateX(56px)}80%{transform:translateX(52px)}88%,100%{transform:translateX(56px)}}
-.bx{fill:#fff;stroke:#33474b;stroke-width:2}.wg{fill:#ffb26b;stroke:#33474b;stroke-width:1.5}.wg.n{fill:#c3ced0}.ghost{opacity:.38}.rd{fill:#c62b1e}.bk{fill:#22282b}
+.bx{fill:#fff;stroke:#33474b;stroke-width:2}.wg{fill:#ffb26b;stroke:#33474b;stroke-width:1.5}.wg.n{fill:#c3ced0}.ghost{opacity:.38}.lv{fill:#ff8a2b;stroke:#33474b;stroke-width:1.2}.rd{fill:#c62b1e}.bk{fill:#22282b}
 .wr{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.wr.r{stroke:#ff6a55}.wr.k{stroke:#0a1517}#wire .wr.k{stroke:#071012}.cur{stroke-width:7;stroke-dasharray:14 9;animation:da .8s linear infinite}@keyframes da{to{stroke-dashoffset:-23}}
 @media(prefers-reduced-motion:reduce){.spin,.slide,.tp,.cur{animation:none}}
 </style></head><body>
@@ -189,7 +189,7 @@ const S=[
  cam:[Math.PI-.95,.15,820,[340,170,210]],ghost:'5_.*_R',a:[gr('Tube_B_',.4,2.6)],lab:[['Fit_H_Out','从右边弯头'],['Fit_PumpIn','到水泵进水口']]},
 {c:8,t:'原水管加测盐探头',d:'刚才这根“右边滤瓶 → 水泵”的管子，在竖着那段的中间剪断，剪掉 1 cm，接上三通，插上另一支探头。',use:[['2 分三通',1],['2 分测盐探头 BA01_2',1]],tool:'管剪',turn:'不用拧。两截管子和探头都直直插到底。',ok:'探头朝后，拽不出来。线上贴张纸写“自来水”。',no:'一定装在水泵前面这根管上。水泵后面压力高，探头没标能扛多大压力。没买探头就跳过。',flow:['B_PP1'],
  cam:[Math.PI-.8,.2,560,[355,215,225]],ghost:'5_.*_R',a:[mv('X_TdsTeeR',[0,90,0],.3,1.2),mv('X_TdsProbeR',[0,150,0],1.7,1.2)],lab:[['X_TdsTeeR','2 分三通'],['X_TdsProbeR','自来水探头'],['Fit_PumpIn','去水泵进水口']]},
-{c:8,t:'接上水泵的两根线',d:'剪掉泵上的白插头。红线插正极端子，黑线插负极端子。',wire:8,use:[['水泵自带的线','红、黑各 1']],turn:'端子掰开、塞线、压回去。',ok:'正极端子：高压开关、阀、泵红线、2 只二极管，共 5 根。负极端子也是 5 根。',no:'还是不插电。红线对红堆，黑线对黑堆，别插反。'},
+{c:8,t:'接上水泵的两根线',d:'水泵只有两根线，一红一黑。剪掉线头上的白插头，红线插进红堆（正极端子），黑线插进黑堆（负极端子）。',svg:'pump',use:[['水泵自带的线','红、黑各 1']],tool:'剪刀、剥线钳',turn:'橙色小把手掰起来，线塞到底，再压回去。',ok:'两根线往外拽都不掉。两个端子的 5 个孔，正好都插满。',no:'还是不插电。别把线直接接到电源上，不然水满了泵也不会停。'},
 
 {c:9,t:'装净水龙头',d:'龙头从台面上插下去，下面套垫片和螺母锁住，再拧上转接头。',use:[['科勒 45406 龙头',1],['M11 转 2 分接头',1]],tool:'活动扳手',turn:'站在下面对着螺母看，顺时针。转接头也是顺时针，手拧紧加四分之一圈。',ok:'龙头不会转来转去，出水口对着水槽。',no:'台面要有 20～22 mm 的孔，没有就请师傅开。先锁龙头再拧转接头，反过来螺母就套不进去。',solo:1,
  cam:[-.6,-.12,900,[235,400,560]],a:[mv('X_Counter',[0,0,0],0,.1),mv('X_Faucet$',[0,0,130],.3,1.4),sc('X_FaucetNut',[0,0,-90],1.7,2.4),sc('X_FaucetAdapter',[0,0,-90],4.1,2.2)],lab:[[[235,430,690],'龙头'],['X_Counter','台面'],['X_FaucetNut','固定螺母'],['X_FaucetAdapter','转接头']]},
@@ -272,6 +272,17 @@ tds(){const pin=(x,y,s,c)=>R(x,y,74,34,`rx="5" class="bx"`)+T(x+37,y+23,s,'text-
  row.forEach(([a,b,c],i)=>{const y=78+i*42;o+=`<path d="M98 ${y+17}H302" class="wr ${c==='y'?'k':c}" ${c==='y'?'style="stroke:#3b8ad8"':''}/>`+pin(24,y,a)+pin(302,y,b)});
  return o+R(150,82,100,26,'rx="5" class="wg"')+T(200,101,'5V 孔接 3V3','text-anchor="middle" class="s"')+`<path d="M24 256H376" class="ln"/>`+T(24,284,'两支探头插小绿板','class="b"')
  +R(24,298,150,40,'rx="7" class="bx"')+T(99,324,'自来水探头','text-anchor="middle" class="b"')+`<path d="M174 318h110" class="wr k"/>`+pin(284,301,'TDS1')+R(24,346,150,40,'rx="7" class="bx"')+T(99,372,'净水探头','text-anchor="middle" class="b"')+`<path d="M174 366h110" class="wr k"/>`+pin(284,349,'TDS2')},
+pump(){const C=(x,t,b)=>R(x,8,124,146,'rx="8" class="card"')+T(x+62,34,t,'text-anchor="middle" class="b"')+T(x+62,142,b,'text-anchor="middle" class="s"');
+ const W=(y,c,t)=>R(196,y,170,34,`rx="5" class="wg ${c}"${c?'':' style="fill:#ffb9ab"'}`)+[0,1,2,3,4].map(i=>R(203+i*33,y+5,24,15,'rx="3" class="lv"')+R(207+i*33,y+24,16,7,'rx="2" class="bk"')).join('')+T(196,y-9,t,'class="b"');
+ const old=(y,c)=>[1,2,3,4].map(i=>`<path d="M${215+i*33} ${y+36}v22" class="wr ${c}" style="opacity:.32"/>`).join('');
+ return C(8,'① 剪','白插头不要了')+`<path d="M14 84H84" class="wr r"/><path d="M14 100H84" class="wr k"/>`+R(84,72,38,40,'rx="4" class="bx"')+`<path d="M68 62V122" class="ar" style="stroke-dasharray:6 5"/>`+T(60,57,'剪这里','text-anchor="middle" class="s a"')
+ +C(138,'② 剥','铜丝拧成一股')+`<path d="M146 86H196" class="wr r" style="stroke-width:13;stroke-linecap:butt"/><path d="M196 86H244" style="stroke:#c98a3c;stroke-width:6;fill:none"/><path d="M197 104v12M244 104v12M197 110H244" class="ln"/>`+T(220,68,'11 mm','text-anchor="middle" class="s a"')
+ +C(268,'③ 插','掰开 塞 压回')+R(324,70,58,46,'rx="5" class="wg n"')+`<path d="M374 74L340 46" style="stroke:#ff8a2b;stroke-width:11;stroke-linecap:round"/><path d="M276 98H318" class="wr r" style="stroke-width:10;stroke-linecap:butt"/><path d="M318 98H350" style="stroke:#c98a3c;stroke-width:5"/>`
+ +R(8,162,384,230,'rx="8" class="card"')
+ +R(24,196,84,26,'rx="5" class="bk"')+R(32,220,68,110,'rx="6" class="bk"')+R(32,246,68,42,'class="wh"')+T(66,273,'水泵','text-anchor="middle" class="b"')
+ +W(192,'','红堆（正极端子）')+W(304,'n','黑堆（负极端子）')+old(192,'r')+old(304,'k')
+ +`<path d="M102 306C150 306 128 262 176 262C206 262 215 254 215 230" class="wr r cur"/><path d="M102 320C140 320 130 368 176 368C206 368 215 362 215 342" class="wr k cur"/>`
+ +T(306,268,'浅色的前面已接好','text-anchor="middle" class="s"')+T(200,386,'红线进红堆，黑线进黑堆','text-anchor="middle" class="a b"')},
 wire(n){const W=[[2,'M102 107C124 107 106 47 128 47','r'],[2,'M222 47H262','r'],[2,'M262 47H290','r'],[3,'M352 64V98','r'],[3,'M352 98V132','r'],[4,'M300 176C300 196 270 200 262 212','r'],[4,'M246 238C262 262 292 262 312 270','r'],[5,'M312 306C290 320 262 320 246 334','k'],[5,'M56 126C56 190 128 230 122 300S130 346 140 346','k'],[6,'M178 238V334','d'],[6,'M210 238V334','d'],[8,'M160 240C150 256 60 236 60 268','r'],[8,'M60 308C60 352 100 356 140 354','k']];
  const on=n>=8;let o='';
  const bx=(x,y,w,h,a,b,c='')=>R(x,y,w,h,`rx="7" class="bx ${c}"`)+T(x+w/2,y+h/2+(b?-2:6),a,'text-anchor="middle" class="b"')+(b?T(x+w/2,y+h/2+16,b,'text-anchor="middle" class="s"'):'');

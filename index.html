@@ -27,7 +27,7 @@ button,select{font:inherit;color:inherit;min-height:44px;border-radius:9px;borde
 h1{font-size:27px;line-height:1.25;margin:0 0 6px}
 #say{font-size:20px;line-height:1.55;margin:0 0 14px}
 dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:9px 10px}
-dt{font-weight:700;color:var(--dim)}dd{margin:0}
+dt{font-weight:700;color:var(--dim)}dd{margin:0}#say,dd{white-space:pre-line}
 dd ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 8px}dd li{border:1px solid var(--line);border-radius:7px;padding:1px 9px}dd li b{white-space:nowrap}
 dd li:has(input){padding:0}dd label{display:flex;align-items:center;gap:7px;min-height:38px;padding:3px 10px 3px 8px;cursor:pointer}dd input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ord)}dd li:has(:checked){color:var(--dim);background:light-dark(#eef3f2,#16302f)}dd li:has(:checked) span{text-decoration:line-through}#cnt{font-weight:700}#cnt.k{color:light-dark(#17633a,#7fd3a2)}
 .tn{color:var(--ord)}dd.tn{font-weight:700}.bd{color:var(--bad)}
@@ -71,12 +71,12 @@ const S=[
  chk:[
  ['铁架',[['零件 1 台面',1],['零件 2 背板',1],['零件 4 底盘',1],['零件 5 撑条','左右各 1'],['橡胶脚 ø30×6',4],['护边胶条','约 60 cm'],['玻璃胶',1]]],
  ['滤瓶滤芯',[['滤瓶（盖子 + 瓶子）',3],['5 μm PP 棉',1],['EP-10 活性炭',1],['1 μm PP 棉',1],['1812 膜壳',1],['RO 膜',1],['后置椰壳炭 T33（带 2 个弯头）',1]]],
- ['带电的',[['增压泵（带 2 个弯头）',1],['水泵电源（黑色，24V）',1],['24V 进水阀',1],['高压开关',1],['低压开关',1],['UV 灯（银色金属管，线上连着小白盒）',1],['UV 电源（白色插头，24V）',1],['24V 接线盒（空塑料盒）',1],['DC 母座 5.5×2.5',1],['2A 保险丝和保险丝座',1],['2 孔端子',2],['5 孔端子',2],['4.8 插簧线',4],['6.3 插簧线',2],['1N5408 二极管',2],['红线、黑线','各 1 卷']]],
+ ['带电的',[['增压泵（带 2 个弯头）',1],['水泵电源（黑色，24V）',1],['24V 进水阀',1],['高压开关',1],['低压开关',1],['UV 灯（银色金属管，线上连着小白盒）',1],['UV 电源（白色插头，24V）',1],['24V 接线盒（空塑料盒）',1],['DC 母座 5.5×2.5（自带红黑线）',1],['2A 保险丝和保险丝座',1],['2 孔端子',3],['5 孔端子',2],['4.8 插簧线',4],['6.3 插簧线','红、黑各 1'],['1N5408 二极管',2],['红线、黑线（线不够长时接一段）','各 1 卷']]],
  ['水管接头',[['2 分水管','10 米'],['2 分三通（其中 2 个给测盐探头）',5],['2 分直通',2],['滤瓶对丝',2],['2 分外牙弯头（滤瓶用）',2],['1 分外牙弯头（膜壳用）',3],['逆止阀',1],['废水比 450CC',1],['漏水保护器',1],['4 分三通球阀',1],['M11 转 2 分接头',1],['生料带','1 卷'],['扎带','1 包']]],
  ['大件',[['压力桶（带蓝手柄球阀）',1],['科勒 45406 龙头',1],['压力表（带支架、2 颗长螺丝、弯头）',1]]],
  ['卡扣和扎带座',[['ø53 卡扣（后置炭）',2],['1812 膜壳卡扣',2],['扎带座，带 M4 螺丝孔（UV）',2]]],
  ['屏幕和测盐',[['单片机屏幕一体板',1],['屏幕板',1],['后盖（3D 打印）',1],['USB 线和 5V 充电头',1],['测盐模块 BA112_M（插座焊好的）',1],['2 分测盐探头 BA01_2',2],['4 芯端子线（屏幕板送）',1],['喇叭 8Ω 2W（带插头）',1],['小块泡棉、双面胶','各 1']]],
- ['工具',[['10 mm 扳手',2],['8 mm 扳手',1],['7 mm 扳手（拧 M4 螺母）',1],['活动扳手',1],['十字螺丝刀','大、小各 1'],['小一字螺丝刀',1],['剥线钳',1],['电钻，5 mm 和 10 mm 钻头',1],['管剪或新刀片',1],['滤瓶扳手',1],['膜壳扳手（膜壳送）',1],['卷尺、记号笔、美工刀','各 1'],['脸盆、纸巾、1 升瓶子','试水用']]],
+ ['工具',[['10 mm 扳手',2],['8 mm 扳手',1],['7 mm 扳手（拧 M4 螺母）',1],['活动扳手',1],['十字螺丝刀','大、小各 1'],['剥线钳',1],['电钻，5 mm 和 10 mm 钻头',1],['管剪或新刀片',1],['滤瓶扳手',1],['膜壳扳手（膜壳送）',1],['卷尺、记号笔、美工刀','各 1'],['脸盆、纸巾、1 升瓶子','试水用']]],
  ['螺丝',[['螺丝、螺母、垫片','下一步对着图数']]]],
  cam:[-.5,.26,1650,[290,170,330]],spinCam:1,a:[],lab:[['Ref_Bowl_PP5','三个滤瓶'],['X_ROTube','RO 膜壳'],['Ref_T33','后置炭'],['X_Tank$','压力桶'],['Ref_Gauge_YCDT60','压力表'],['6_Screen','屏幕']]},
 {c:0,t:'认螺丝',d:'记住一条就够：眼睛对着你正在拧的那一头，顺时针是拧紧，逆时针是拧松。',svg:'screws',
@@ -159,76 +159,76 @@ const S=[
 {c:5,t:'废水口 → 废水比',d:'废水口是短的那根，接在壳的侧面。从它往下，接废水比（450CC 那个小管子）。',use:[['水管 13.5 cm',1],['废水比 450CC',1]],turn:'不用拧，插到底。',ok:'废水比上的箭头朝下，背向膜壳。',no:'这个小东西一定要装。没有它就没有压力，出不了净水。',flow:['F1_'],
  cam:[Math.PI-.4,.3,480,[95,260,390]],a:[gr('Tube_F1',.3,1.3),mv('Fit_Restrictor',[0,90,0],1.6,1)],lab:[['Fit_RO_Waste','从废水口'],['Fit_Restrictor','废水比 箭头朝下']]},
 
-{c:6,t:'先认正极和负极',d:'拿水泵那个黑色电源，先不要插电。找到标签上的小图，中间写“+”，里面就是正极。',wire:1,
- use:[['水泵电源（黑色）',1],['DC 母座 5.5×2.5',1]],tool:'小一字螺丝刀、剥线钳',turn:'母座上的小螺丝，对着看，顺时针压紧电线。',ok:'母座上标 + 的接红线，标 − 的接黑线。',no:'接线全程不插电。标签看不清，就用万用表量，或者先停下来问。'},
-{c:6,t:'正极：保险丝 → 低压开关',d:'红线从母座 + 出来，先过保险丝，再到低压开关的一个插片。',wire:2,
- use:[['2A 保险丝座',1],['2 孔端子',1],['4.8 插簧线',1]],turn:'端子不用拧：掰开橙色小把手，线塞到底，再压回去。',ok:'每根线拽一下都不掉。',no:'线头剥 11 mm。露太长会碰到一起，太短夹不住。'},
-{c:6,t:'低压开关 → 高压开关',d:'低压开关的另一个插片，接到高压开关的一个插片。',wire:3,
- use:[['2 孔端子',1],['4.8 插簧线',2]],turn:'插簧直接推进插片，推到底。',ok:'开关的两个插片不分正负，随便哪个都行。'},
-{c:6,t:'高压开关 → 进水阀',d:'高压开关另一个插片接到正极 5 孔端子，再从端子分一根到进水阀。',wire:4,
- use:[['5 孔端子',1],['4.8 插簧线',1],['6.3 插簧线',1]],turn:'端子掰开、塞线、压回去。',ok:'正极端子里现在有 2 根线。',no:'水泵的红线先不接。冲完活性炭再接，不然泵会干转。'},
-{c:6,t:'负极接成一堆',d:'进水阀的另一个插片、母座的 −，都接到负极 5 孔端子。',wire:5,
- use:[['5 孔端子',1],['6.3 插簧线',1],['黑线',1]],turn:'端子掰开、塞线、压回去。',ok:'负极端子里现在有 2 根线，水泵的黑线也先不接。',no:'红线一堆、黑线一堆，两个端子之间不能直接连线，连了就是短路。'},
-{c:6,t:'装 2 只二极管',d:'两只二极管都跨在正极端子和负极端子之间，保护开关不被火花烧坏。',wire:6,
- use:[['1N5408 二极管',2]],turn:'端子掰开、塞线、压回去。',ok:'两只的白圈都朝正极端子。',no:'白圈朝反了会短路，一通电就烧保险丝。装完再看一眼。'},
-{c:6,t:'两个电源各接各的',d:'UV 的白色电源，插进小白盒那根线末尾的白色插座。水泵的黑色电源，插进刚才接好的 DC 母座。',wire:7,
- use:[['UV 电源（白色）',1],['水泵电源（黑色）',1],['扎带','几根']],turn:'不用拧，插头对插。',ok:'白的接白的，黑的接黑的。端子全收进接线盒，盖好。电线用扎带绑在背板两边的圆孔上，离水管接头远一点。',no:'两个都是 24V，也别换着插：白的只有 0.5A，带不动水泵。试水时两个电源放在高处、干的地方，插座要有漏电保护。现在都先不插电。'},
+{c:6,t:'先学会用端子，认清红线黑线',d:'①线头剥掉 11 mm 的皮，铜丝拧成一股。\n②掰起端子的橙色把手，线塞到底，把手压回去。\n③拿出 DC 母座，它自己带两根线：红线是正极，黑线是负极。',svg:'w39',
+ use:[['DC 母座（自带红黑线）',1],['2 孔端子、5 孔端子','先认一认']],tool:'剥线钳',turn:'不用拧。把手有点紧，用指甲抠起来。',ok:'找根线试一次：往外拽，拽不出来就学会了。',no:'接线时电源都不插。有万用表就先量一下母座：插上黑色电源，红表笔碰红线，黑表笔碰黑线，显示 24 左右是对的，显示 −24 就是反了。量的时候两根线头别碰到一起，量完马上拔掉。两根线不是一红一黑，就先停下来问。'},
+{c:6,t:'红线：母座→保险丝→低压开关',d:'①2A 保险丝放进保险丝座，盖好。\n②母座的红线，和保险丝座的一头，插进同一个 2 孔端子。\n③保险丝座的另一头，和 1 根 4.8 插簧线的光线头，插进另一个 2 孔端子。\n④插簧推到低压开关的一个插片上。',svg:'w40',
+ use:[['2A 保险丝和保险丝座',1],['2 孔端子',2],['4.8 插簧线（红）',1]],turn:'不用拧。端子掰开、塞线、压回去。插簧直接推到底。',ok:'每根线拽一下都不掉。母座的黑线先放一边。',no:'低压开关只有 1 个水管口，高压开关有 2 个，别认错。有接线盒的话，线先从盒子下面的孔穿进去，再插端子。'},
+{c:6,t:'红线：低压开关→高压开关',d:'①拿 2 根 4.8 插簧线，两个光线头插进同一个 2 孔端子。\n②一根的插簧，推到低压开关空着的插片上。\n③另一根的插簧，推到高压开关的一个插片上。',svg:'w41',
+ use:[['2 孔端子',1],['4.8 插簧线（红）',2]],turn:'不用拧。插簧直接推到底。',ok:'低压开关的 2 个插片都插上了，高压开关还空 1 个。插片不分正负，插哪个都行。'},
+{c:6,t:'红线：高压开关→红堆→进水阀',d:'①拿 1 个 5 孔端子，贴张纸写“红”，它就是“红堆”。\n②1 根 4.8 插簧线：插簧推到高压开关空着的插片上，光线头插进红堆。\n③1 根红色 6.3 插簧线：插簧推到进水阀的一个插片上，光线头也插进红堆。',svg:'w42',
+ use:[['5 孔端子',1],['4.8 插簧线（红）',1],['6.3 插簧线（红）',1]],turn:'不用拧。端子掰开、塞线、压回去。',ok:'红堆里有 2 根线，还空 3 个孔。',no:'空的 3 个孔，2 个留给二极管，1 个留给水泵。水泵的线现在别接，冲完活性炭再接，不然泵会干转。'},
+{c:6,t:'黑线都进黑堆',d:'①再拿 1 个 5 孔端子，贴张纸写“黑”，它就是“黑堆”。\n②母座的黑线，插进黑堆。\n③1 根黑色 6.3 插簧线：插簧推到进水阀另一个插片上，光线头插进黑堆。',svg:'w43',
+ use:[['5 孔端子',1],['6.3 插簧线（黑）',1]],turn:'不用拧。端子掰开、塞线、压回去。',ok:'黑堆里有 2 根线，还空 3 个孔。',no:'红堆和黑堆之间，不能用电线直接连起来，连了就是短路。'},
+{c:6,t:'红堆和黑堆之间装 2 只二极管',d:'①看二极管：黑身子，一头有一道白圈。\n②白圈那头的脚，插进红堆。\n③另一头的脚，插进黑堆。\n④第 2 只照样再做一遍。',svg:'w44',
+ use:[['1N5408 二极管',2]],turn:'不用拧。端子掰开、塞进去、压回去。',ok:'两只的白圈都朝红堆。红堆 4 根，黑堆 4 根，各空 1 个孔留给水泵。',no:'白圈朝反了会短路，一插电就烧保险丝。装完再看一眼。两只二极管的脚别碰到一起，太长就剪短。'},
+{c:6,t:'两个电源各接各的',d:'①黑色电源的圆插头，插进 DC 母座。\n②白色电源的圆插头，插进 UV 小白盒那根线末尾的白色插座。\n③红堆、黑堆都收进接线盒，盖好。\n④墙上的插座现在都不插。',svg:'w45',
+ use:[['UV 电源（白色）',1],['水泵电源（黑色）',1],['扎带','几根']],turn:'不用拧，插头对插。',ok:'黑的接黑的，白的接白的。电线用扎带绑在背板两边的圆孔上，离水管接头远一点。',no:'两个都是 24V，也别换着插：白的只有 0.5A，带不动水泵。试水时两个电源放在高处、干的地方，插座要有漏电保护。'},
 
-{c:7,t:'角阀上装三通球阀',d:'关掉水槽下的冷水角阀，拆下水龙头软管，中间加一个三通球阀。',use:[['4 分三通球阀',1]],tool:'活动扳手',turn:'拆：逆时针。装：对着螺母看，顺时针，手拧紧再加四分之一圈。',ok:'大的一路还给水龙头，侧面小口给净水器。小开关先关着，打开角阀，用干纸巾擦一圈，纸是干的。',no:'螺母里有橡胶垫就不用缠生料带。先打开水龙头放掉水，再拆软管。',solo:1,
+{c:7,t:'角阀上装三通球阀',d:'①关掉水槽下的冷水角阀，打开水龙头放掉剩水。\n②拧下水龙头的软管。\n③三通球阀拧到角阀上，软管再拧回三通球阀上面的口。\n④三通球阀的小开关横着，先关上。\n⑤打开角阀，用干纸巾擦一圈。',use:[['4 分三通球阀',1]],tool:'活动扳手',turn:'拆：逆时针。装：对着螺母看，顺时针，手拧紧再加四分之一圈。',ok:'大的一路还给水龙头，侧面小口给净水器。纸巾是干的。',no:'螺母里有橡胶垫就不用缠生料带。一定先放掉水，再拆软管。',solo:1,
  cam:[-.55,.25,560,[70,480,260]],a:[mv('X_AngleValve',[0,0,0],0,.1),sc('X_TeeNut|X_TeeValve|X_TeeLever',[0,0,110],.4,2.6,{c:[60,470,220],ringRe:'X_TeeNut'}),sc('X_Hose',[0,0,170],3,2.4,{c:[60,470,300]})],lab:[['X_AngleValve','角阀'],['X_TeeValve','三通球阀'],['X_Hose','原来的软管'],[[60,436,239],'给净水器']]},
-{c:7,t:'进水管接到漏水保护器',d:'从三通球阀的小口接一根管，插到漏水保护器的进水口。',use:[['水管','约 1.5 米']],turn:'不用拧，两头插到底。',ok:'机器先放在柜门外的地上，前后都够得着。',no:'多留半米。以后把机器拉出来修，管子才够长。',flow:['G1_Supply'],
+{c:7,t:'进水管接到漏水保护器',d:'①水管一头插进三通球阀侧面的小口。\n②另一头插进漏水保护器的进水口。',use:[['水管','约 1.5 米']],turn:'不用拧，两头插到底。',ok:'机器先放在柜门外的地上，前后都够得着。',no:'多留半米。以后把机器拉出来修，管子才够长。',flow:['G1_Supply'],
  cam:[Math.PI-.8,.4,900,[110,330,170]],a:[mv('X_AngleValve|X_Tee(Nut|Valve|Lever)|X_Hose',[0,0,0],0,.1),gr('Tube_G1_Supply',.4,2.2)],lab:[['X_TeeValve','从三通球阀'],['Ref_LeakP','到漏水保护器']]},
 
-{c:8,t:'先装 2 支滤芯',d:'5 μm 棉放左边瓶，活性炭放中间瓶。右边瓶先空着，也拧上去。',use:[['5 μm PP 棉',1],['EP-10 活性炭',1],['瓶子',3]],tool:'手，最后用滤瓶扳手带一下',turn:'从下往上看，顺时针。就像往天花板上拧灯泡。',ok:'滤芯竖直，套在瓶底中间的小柱上。瓶口的黑胶圈在槽里，没有扭。',no:'胶圈抹一点清水。拧的时候另一只手扶住台面。',
+{c:8,t:'先装 2 支滤芯',d:'①5 μm 棉放进左边瓶子，活性炭放进中间瓶子。\n②瓶口的黑胶圈抹一点清水。\n③瓶子从下往上拧紧。\n④右边瓶子先空着，也拧上去。',use:[['5 μm PP 棉',1],['EP-10 活性炭',1],['瓶子',3]],tool:'手，最后用滤瓶扳手带一下',turn:'从下往上看，顺时针。就像往天花板上拧灯泡。',ok:'滤芯竖直，套在瓶底中间的小柱上。瓶口的黑胶圈在槽里，没有扭。',no:'左边、中间、右边，都是从前面看。拧的时候另一只手扶住台面。',
  cam:[-.35,.15,960,[195,70,200]],a:[mv('X_Cart_PP5|X_Cart_EP|X_CartEnd',null,0,3.4,{keys:[[.2,0,-210,250],[1.6,0,-210,-40],[2,0,-210,-40],[2.9,0,0,-40],[3.2,0,0,-30],[5.4,0,0,0]]}),mv('Ref_Bowl|X_ORing',null,0,3.4,{keys:[[.2,0,-210,-40],[2,0,-210,-40],[2.9,0,0,-40],[3.2,0,0,-30],[5.4,0,0,0]],spin:2,spinT:[3.2,5.4],ax:UP,ring:1,ringRe:'Ref_Bowl'})],lab:[['X_Cart_PP5','5 μm 棉'],['X_Cart_EP','活性炭'],['Ref_Bowl_PP1','右边先空着']]},
-{c:8,t:'开水冲 10 分钟',d:'右边弯头临时插一根长管，伸进水槽。开水、插电，冲到水不发黑。',use:[['水管','约 1.5 米，后面还能用']],turn:'三通球阀的小开关：手柄和管子平行是开，横着是关。',ok:'进水阀“嗒”一声就来水。先出黑水，冲 10 分钟左右变清。',no:'水泵的线没接，不会转，这是对的。哪里滴水，先关水拔电再处理。',temp:'Tube_X_Flush',flow:['G1_Supply','G2_Leak','G3_','A_Valve','X_Flush'],
+{c:8,t:'开水冲 10 分钟',d:'①右边滤瓶的弯头上，临时插一根长管，另一头伸进水槽。\n②打开三通球阀的小开关。\n③插上黑色电源。\n④冲 10 分钟左右，冲到水不发黑。\n⑤关水、拔电。',use:[['水管','约 1.5 米，后面还能用']],turn:'三通球阀的小开关：手柄和管子平行是开，横着是关。',ok:'进水阀“嗒”一声就来水。先出黑水，后来变清。',no:'接线盒盖好了才能插电。水泵的线没接，不会转，这是对的。哪里滴水，先关水拔电再处理。',temp:'Tube_X_Flush',flow:['G1_Supply','G2_Leak','G3_','A_Valve','X_Flush'],
  cam:[Math.PI-.75,.3,1300,[230,230,290]],a:[gr('Tube_X_Flush',.4,2)],lab:[['Fit_H_Out','临时接在这里'],[[470,330,560],'伸进水槽'],['X_TeeLever','开关']]},
-{c:8,t:'装上 1 μm 棉',d:'关水、拔电。拧下右边瓶子，放进 1 μm 棉，再拧回去。',use:[['1 μm PP 棉',1],['脸盆',1]],turn:'拆：从下往上看，逆时针。装：顺时针。',ok:'临时管已经拔掉，管子留着当废水管。',no:'瓶里是满的水，下面先放个盆。',
+{c:8,t:'装上 1 μm 棉',d:'①确认水关了，电拔了。\n②拔掉临时那根长管，留着当废水管。\n③下面放个盆，拧下右边瓶子。\n④放进 1 μm 棉，再拧回去。',use:[['1 μm PP 棉',1],['脸盆',1]],turn:'拆：从下往上看，逆时针。装：顺时针。',ok:'瓶子拧紧了，不晃。',no:'瓶里是满的水，慢慢拧，小心洒。',
  cam:[-.3,.15,860,[270,70,200]],a:[mv('X_Cart_PP1',null,0,3,{keys:[[.2,0,-210,250],[1.6,0,-210,-40],[2,0,-210,-40],[2.9,0,0,-40],[3.2,0,0,-30],[5.2,0,0,0]]}),mv('Ref_Bowl_PP1|X_ORing_PP1',null,0,3,{keys:[[.2,0,-210,-40],[2,0,-210,-40],[2.9,0,0,-40],[3.2,0,0,-30],[5.2,0,0,0]],spin:2,spinT:[3.2,5.2],ax:UP,ring:1,ringRe:'Ref_Bowl'})],lab:[['X_Cart_PP1','1 μm 棉']]},
-{c:8,t:'右边滤瓶 → 水泵',d:'从右边弯头出来，穿过背板右边圆孔，往下接到水泵的进水口。',use:[['水管 45.5 cm',1]],turn:'不用拧，两头插到底。',ok:'接在水泵下面那个口，就是你写了“进”的那个。',flow:['B_PP1'],
+{c:8,t:'右边滤瓶 → 水泵',d:'①45.5 cm 水管，一头插进右边滤瓶的弯头。\n②穿过背板右边的圆孔，往下走。\n③另一头插进水泵下面的弯头，就是你写了“进”的那个。',use:[['水管 45.5 cm',1]],turn:'不用拧，两头插到底。',ok:'两头都拽不出来。',flow:['B_PP1'],
  cam:[Math.PI-.95,.15,820,[340,170,210]],ghost:'5_.*_R',a:[gr('Tube_B_',.4,2.6)],lab:[['Fit_H_Out','从右边弯头'],['Fit_PumpIn','到水泵进水口']]},
-{c:8,t:'原水管加测盐探头',d:'刚才这根“右边滤瓶 → 水泵”的管子，在竖着那段的中间剪断，剪掉 1 cm，接上三通，插上另一支探头。',use:[['2 分三通',1],['2 分测盐探头 BA01_2',1]],tool:'管剪',turn:'不用拧。两截管子和探头都直直插到底。',ok:'探头朝后，拽不出来。线上贴张纸写“自来水”。',no:'一定装在水泵前面这根管上。水泵后面压力高，探头没标能扛多大压力。没买探头就跳过。',flow:['B_PP1'],
+{c:8,t:'原水管加测盐探头',d:'①刚才那根水管，在竖着那段的中间剪断，再剪掉 1 cm。\n②两个断头，插进三通直着的两个口。\n③测盐探头插进三通侧面的口。',use:[['2 分三通',1],['2 分测盐探头 BA01_2',1]],tool:'管剪',turn:'不用拧。两截管子和探头都直直插到底。',ok:'探头朝后，拽不出来。线上贴张纸写“自来水”。',no:'一定装在水泵前面这根管上。水泵后面压力高，探头没标能扛多大压力。没买探头就跳过。',flow:['B_PP1'],
  cam:[Math.PI-.8,.2,560,[355,215,225]],ghost:'5_.*_R',a:[mv('X_TdsTeeR',[0,90,0],.3,1.2),mv('X_TdsProbeR',[0,150,0],1.7,1.2)],lab:[['X_TdsTeeR','2 分三通'],['X_TdsProbeR','自来水探头'],['Fit_PumpIn','去水泵进水口']]},
-{c:8,t:'接上水泵的两根线',d:'水泵只有两根线，一红一黑。剪掉线头上的白插头，红线插进红堆（正极端子），黑线插进黑堆（负极端子）。',svg:'pump',use:[['水泵自带的线','红、黑各 1']],tool:'剪刀、剥线钳',turn:'橙色小把手掰起来，线塞到底，再压回去。',ok:'两根线往外拽都不掉。两个端子的 5 个孔，正好都插满。',no:'还是不插电。别把线直接接到电源上，不然水满了泵也不会停。'},
+{c:8,t:'接上水泵的两根线',d:'水泵只有两根线，一红一黑。\n①剪掉线头上的白插头。\n②红线插进红堆（正极端子）。\n③黑线插进黑堆（负极端子）。',svg:'pump',use:[['水泵自带的线','红、黑各 1']],tool:'剪刀、剥线钳',turn:'橙色小把手掰起来，线塞到底，再压回去。',ok:'两根线往外拽都不掉。两个端子的 5 个孔，正好都插满。',no:'还是不插电。别把线直接接到电源上，不然水满了泵也不会停。'},
 
-{c:9,t:'装净水龙头',d:'龙头从台面上插下去，下面套垫片和螺母锁住，再拧上转接头。',use:[['科勒 45406 龙头',1],['M11 转 2 分接头',1]],tool:'活动扳手',turn:'站在下面对着螺母看，顺时针。转接头也是顺时针，手拧紧加四分之一圈。',ok:'龙头不会转来转去，出水口对着水槽。',no:'台面要有 20～22 mm 的孔，没有就请师傅开。先锁龙头再拧转接头，反过来螺母就套不进去。',solo:1,
+{c:9,t:'装净水龙头',d:'①龙头从台面上插下去。\n②下面依次套上垫片、螺母，拧紧锁住。\n③再拧上 M11 转 2 分的转接头。',use:[['科勒 45406 龙头',1],['M11 转 2 分接头',1]],tool:'活动扳手',turn:'站在下面对着螺母看，顺时针。转接头也是顺时针，手拧紧加四分之一圈。',ok:'龙头不会转来转去，出水口对着水槽。',no:'台面要有 20～22 mm 的孔，没有就请师傅开。先锁龙头再拧转接头，反过来螺母就套不进去。',solo:1,
  cam:[-.6,-.12,900,[235,400,560]],a:[mv('X_Counter',[0,0,0],0,.1),mv('X_Faucet$',[0,0,130],.3,1.4),sc('X_FaucetNut',[0,0,-90],1.7,2.4),sc('X_FaucetAdapter',[0,0,-90],4.1,2.2)],lab:[[[235,430,690],'龙头'],['X_Counter','台面'],['X_FaucetNut','固定螺母'],['X_FaucetAdapter','转接头']]},
-{c:9,t:'接压力桶',d:'桶口缠生料带，拧上蓝柄球阀，再用水管接到架子上三通的下口。',use:[['压力桶',1],['桶送的球阀',1],['水管','约 1 米']],turn:'对着桶口看，球阀顺时针拧。',ok:'桶立在机器右边。蓝手柄横着，先关上。',no:'桶身上的小气嘴别动，气是出厂打好的。',flow:['D4_'],
+{c:9,t:'接压力桶',d:'①桶口缠 6～8 圈生料带，拧上蓝手柄球阀。\n②蓝手柄横着，先关上。\n③水管一头插球阀，另一头插架子上三通的下口。',use:[['压力桶',1],['桶送的球阀',1],['水管','约 1 米']],turn:'对着桶口看，球阀顺时针拧。',ok:'桶立在机器右边，蓝手柄横着。',no:'桶身上的小气嘴别动，气是出厂打好的。',flow:['D4_'],
  cam:[Math.PI+.05,.3,1350,[290,200,200]],a:[mv('X_Tank',[200,0,0],.2,1.3),gr('Tube_D4',1.5,2.4)],lab:[['Fit_Tee_Tank','从三通下口'],['X_TankValve','球阀'],['X_Tank$','压力桶']]},
-{c:9,t:'UV 灯 → 龙头',d:'从 UV 灯的出水端接一根水管，插到龙头下面的转接头。',use:[['水管','约 1 米']],turn:'不用拧，两头插到底。',ok:'这根管里的水就是能喝的水。',flow:['E3_'],
+{c:9,t:'UV 灯 → 龙头',d:'①水管一头插进 UV 灯的出水端，就是带电线的那头。\n②另一头插进龙头下面的转接头。',use:[['水管','约 1 米']],turn:'不用拧，两头插到底。',ok:'这根管里的水就是能喝的水。',flow:['E3_'],
  cam:[Math.PI-.55,.12,1500,[210,320,400]],a:[mv('X_Counter|X_Faucet',[0,0,0],0,.1),gr('Tube_E3',.4,2.4)],lab:[['Fit_UV_CouplerL','从 UV 出水端'],['X_FaucetAdapter','到龙头']]},
-{c:9,t:'废水管接下水',d:'从废水比下面接一根管，伸进下水管里。',use:[['水管','约 1.5 米，用刚才冲洗的那根']],turn:'不用拧，废水比那头插到底。',ok:'管子在下水管上绑牢或卡牢，拽不出来。',no:'不能只是搭着。水一冲它会甩出来，淹了柜子。',flow:['F2_'],
+{c:9,t:'废水管接下水',d:'①冲洗用过的那根长管，一头插到废水比下面。\n②另一头伸进下水管里。\n③用扎带绑牢。',use:[['水管','约 1.5 米，用刚才冲洗的那根']],turn:'不用拧，废水比那头插到底。',ok:'管子在下水管上绑牢或卡牢，拽不出来。',no:'不能只是搭着。水一冲它会甩出来，淹了柜子。',flow:['F2_'],
  cam:[Math.PI-.35,.3,1200,[250,330,250]],a:[mv('X_Drain',[0,0,0],0,.1),gr('Tube_F2',.4,2.2)],lab:[['Fit_Restrictor','从废水比'],['X_Drain','到下水管']]},
 
-{c:10,t:'第一次开机',d:'压力桶球阀关着，净水龙头打开。先开水，再插电。',use:[['干纸巾','多备几张']],turn:'三通球阀手柄转到和管子平行。',ok:'水泵响，表慢慢升到 0.5 MPa 左右，废水管有水，龙头细细地流。',no:'指针进了红色区（0.86 以上），马上拔电，查废水管有没有折住。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
- cam:[Math.PI-.05,.28,1450,[250,250,290]],a:[],lab:[['X_TeeLever','① 先开水'],['Ref_Pump_','② 再插电'],['X_TankLever','桶阀关着']]},
-{c:10,t:'用纸巾查漏',d:'每个接头用干纸巾擦一圈，纸湿了就是漏。',turn:'漏在快接口：关水拔电，拔出来重新剪平再插。漏在螺纹：拆下来重缠生料带。',ok:'从头到尾擦两遍，全是干的。过 10 分钟再擦一遍。',no:'头两个小时别走开。要出门或睡觉，就关水拔电。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','C3','D1','D2','D3','E1','E2','F1','F2'],all:1,
+{c:10,t:'第一次开机',d:'①压力桶的蓝手柄横着，关着。\n②净水龙头打开。\n③三通球阀的小开关打开，来水。\n④最后插上黑、白两个电源。',use:[['干纸巾','多备几张']],turn:'三通球阀手柄和管子平行是开，横着是关。',ok:'水泵响，表慢慢升到 0.5 MPa 左右，废水管有水，龙头细细地流。',no:'指针进了红色区（0.86 以上），马上拔电，查废水管有没有折住。废水管有水，龙头等几分钟还是一滴不出，就关水拔电，看逆止阀是不是装反了。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
+ cam:[Math.PI-.05,.28,1450,[250,250,290]],a:[],lab:[['X_TeeLever','③ 开水'],['Ref_Pump_','④ 插电'],['X_TankLever','① 桶阀关着']]},
+{c:10,t:'用纸巾查漏',d:'①每个接头用干纸巾擦一圈。\n②纸湿了，就是这里漏。\n③从头到尾擦两遍，过 10 分钟再擦一遍。',turn:'漏在快接口：关水拔电，拔出来重新剪平再插。漏在螺纹：拆下来重缠生料带。',ok:'每次擦，纸都是干的。',no:'头两个小时别走开。要出门或睡觉，就关水拔电。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','C3','D1','D2','D3','E1','E2','F1','F2'],all:1,
  cam:[Math.PI-.4,.35,950,[195,190,240]],ghost:'X_Drain|X_Counter|X_Faucet|X_Tank|X_Hose|X_Angle|X_Tee|Tube_D4',a:[],spinCam:1,lab:[['Fit_H_In','弯头'],['Fit_PumpOut','弯头'],['Fit_Tee_LP','三通'],['Fit_CheckValve','逆止阀'],['Fit_RO_Feed','弯头']]},
-{c:10,t:'新膜冲 24 小时',d:'龙头一直开着细流，总共冲够 24 小时，这些水都不喝。',turn:'不用拧。',ok:'可以分几天冲，加起来够 24 小时就行。',no:'这是 FilmTec 家用膜说明书的要求：先冲 24 小时，第一满桶也不能喝。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
+{c:10,t:'新膜冲 24 小时',d:'①龙头一直开着细流，压力桶还是关着。\n②总共冲够 24 小时。\n③这些水都不喝。',turn:'不用拧。',ok:'可以分几天冲，加起来够 24 小时就行。',no:'这是 FilmTec 家用膜说明书的要求：先冲 24 小时，第一满桶也不能喝。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
  cam:[-.5,.25,1700,[230,250,370]],a:[],lab:[[[235,430,690],'一直开细流'],['X_ROTube','RO 膜']]},
-{c:10,t:'灌满第一桶，然后倒掉',d:'关上龙头，打开压力桶的蓝手柄。灌满后泵会自己停，再开龙头把这一桶放光。',turn:'蓝手柄转到和管子平行是开。',ok:'灌满大约 1 小时，冬天水冷会更久。泵停了，等 10 分钟：废水不流了，泵也不会自己再响。',no:'第二桶水才能喝。泵过几分钟又响一下，说明有地方漏，或者逆止阀装反了。',flow:['D3','D4_'],all:1,
+{c:10,t:'灌满第一桶，然后倒掉',d:'①关上龙头。\n②打开压力桶的蓝手柄。\n③等大约 1 小时，灌满后泵会自己停。\n④打开龙头，把这一桶全放掉。',turn:'蓝手柄转到和管子平行是开。',ok:'泵停了以后等 10 分钟：废水不流了，泵也不会自己再响。冬天水冷，灌满会更久。',no:'第二桶水才能喝。泵过几分钟又响一下，说明有地方漏，或者逆止阀装反了。',flow:['D3','D4_'],all:1,
  ghost:'X_Drain',cam:[Math.PI+.05,.3,1350,[290,200,200]],a:[mv('X_TankLever',[0,0,0],0,.1)],lab:[['X_TankLever','打开蓝手柄'],['X_Tank$','压力桶'],['Ref_HighP','满了它会停泵']]},
-{c:10,t:'看 UV 灯、量流速',d:'龙头开到最大，看 UV 小白盒的绿灯亮不亮，再量接 1 升水要几秒。',use:[['1 升瓶子',1],['手机秒表',1]],turn:'流得太快，就把压力桶蓝手柄关小一点。',ok:'绿灯亮。接 1 升水用 30 秒以上。',no:'流太快，UV 来不及杀菌。绿灯不亮，先查白色插头，再查水流方向。',flow:['D4_','E1','E2','E3'],all:1,rev:['D4_'],
+{c:10,t:'看 UV 灯、量流速',d:'①龙头开到最大。\n②看 UV 小白盒的绿灯亮不亮。\n③用 1 升瓶子接水，手机计时。',use:[['1 升瓶子',1],['手机秒表',1]],turn:'流得太快，就把压力桶蓝手柄关小一点。',ok:'绿灯亮。接 1 升水用 30 秒以上。',no:'流太快，UV 来不及杀菌。绿灯不亮，先查白色插头，再查水流方向。',flow:['D4_','E1','E2','E3'],all:1,rev:['D4_'],
  ghost:'X_Drain',cam:[Math.PI-.05,.2,1600,[260,250,360]],a:[],lab:[['Ref_UV_Power','绿灯要亮'],[[235,430,690],'接 1 升水'],['X_TankLever','太快就关小']]},
 
-{c:11,t:'给屏幕烧程序',d:'板子先别装。用 USB 线把它插到电脑上，双击“烧录程序”，等 1 分钟。',svg:'flash',use:[['单片机屏幕一体板',1],['USB 线',1],['电脑','1 台']],turn:'不用拧。',ok:'屏幕自己亮起来，上面写着“全部正常”。',no:'屏幕是黑的，按一下板上的 BOOT 键。电脑找不到板子，多半是线只能充电，换一根能传数据的。'},
-{c:11,t:'板子装到屏幕板上',d:'单片机贴在黑色屏幕板背面，屏幕从窗口露出来。4 颗螺丝先各拧 2 个尼龙螺母当垫高，再套上单片机，外面再拧 1 个。',use:[['屏幕板',1],['m3n',4],['n3n',12]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。尼龙螺丝很软，手感紧了就停。',ok:'屏幕能摸得到，四周没有压住。',no:'屏幕板要等单片机到货、量过尺寸再切。没到就先跳过，机器照样能用。',solo:1,
+{c:11,t:'给屏幕烧程序',d:'①板子先别装，用 USB 线把它插到电脑上。\n②双击“烧录程序”。\n③等 1 分钟，别拔线。',svg:'flash',use:[['单片机屏幕一体板',1],['USB 线',1],['电脑','1 台']],turn:'不用拧。',ok:'屏幕自己亮起来，上面写着“全部正常”。',no:'屏幕是黑的，按一下板上的 BOOT 键。电脑找不到板子，多半是线只能充电，换一根能传数据的。'},
+{c:11,t:'板子装到屏幕板上',d:'①4 颗螺丝穿过屏幕板，背面各拧 2 个尼龙螺母，当垫高。\n②套上单片机，屏幕从窗口露出来。\n③外面再各拧 1 个螺母。',use:[['屏幕板',1],['m3n',4],['n3n',12]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。尼龙螺丝很软，手感紧了就停。',ok:'屏幕能摸得到，四周没有压住。',no:'屏幕板要等单片机到货、量过尺寸再切。没到就先跳过，机器照样能用。',solo:1,
  cam:[Math.PI+.6,.25,330,[336,5,424]],a:[mv('6_Screen',[0,0,0],0,.1),mv('X_M3Nylon_',[0,-50,0],.1,.7),sc('X_M3NylonSp',[0,60,0],.8,2),mv('Ref_LCD|Ref_Nice',[0,80,0],2.8,1.1),sc('X_M3NylonNut',[0,90,0],3.9,2.2)],lab:[['6_Screen','屏幕板'],['X_M3NylonSp_4','先拧 2 个尼龙螺母'],['Ref_Nice','单片机'],['X_M3NylonNut_1','尼龙螺母']]},
-{c:11,t:'后盖里先装好',d:'后盖口朝自己。四角的槽里各推进 1 个 M3 螺母，喇叭贴进有小孔的框里，小绿板垫泡棉贴在右边。',use:[['后盖（3D 打印）',1],['n3',4],['喇叭 8Ω 2W（带插头）',1],['测盐模块 BA112_M','1 块，插座要焊好的'],['双面胶、小块泡棉','各 1']],turn:'不用拧，螺母推到底就行。',ok:'从盖口的 4 个圆孔看进去，能看到螺母的孔对正。喇叭出声那面贴着小孔。',no:'螺母会往外掉，就在槽口贴一小条胶带。胶别弄到螺母的牙里。没买喇叭就跳过喇叭。',solo:1,
+{c:11,t:'后盖里先装好',d:'①后盖口朝自己，四角的槽里各推进 1 个 M3 螺母。\n②喇叭贴进有小孔的框里。\n③小绿板下面垫泡棉，贴在右边。',use:[['后盖（3D 打印）',1],['n3',4],['喇叭 8Ω 2W（带插头）',1],['测盐模块 BA112_M','1 块，插座要焊好的'],['双面胶、小块泡棉','各 1']],turn:'不用拧，螺母推到底就行。',ok:'从盖口的 4 个圆孔看进去，能看到螺母的孔对正。喇叭出声那面贴着小孔。',no:'螺母会往外掉，就在槽口贴一小条胶带。胶别弄到螺母的牙里。没买喇叭就跳过喇叭。',solo:1,
  cam:[.35,.42,330,[336,17,424]],a:[mv('Ref_BackCover',[0,0,0],0,.1),mv('M3Nut_[12]',[24,0,0],.4,1.3),mv('M3Nut_[34]',[-24,0,0],.9,1.3),mv('Ref_Speaker',[0,-75,0],2.3,1.2),mv('X_TdsBoard',[0,-75,0],3.5,1.2)],lab:[['Ref_BackCover','后盖'],['M3Nut_2','M3 螺母，从里往外推'],['Ref_Speaker','喇叭'],['X_TdsBoard','小绿板']]},
-{c:11,t:'接上测盐模块',d:'探头线从后盖的长孔穿进来，两支插到小绿板上。小绿板再用 4 根线，穿过铁架方口接到屏幕板的 I2C 口。',svg:'tds',use:[['屏幕板送的 4 芯端子线',1]],turn:'不用拧，对着字插。',ok:'“自来水”探头插 TDS1，“净水”探头插 TDS2，别插反。',no:'小绿板上标着 5V 的孔，要接屏幕板的 3V3。别用屏幕板的 UART 口，那个口和 USB 是共用的。先不插 USB。'},
-{c:11,t:'接上喇叭',d:'喇叭的线也穿过方口，插头插进屏幕板背面的 SPEAKER 口。',svg:'spk',turn:'不用拧，插头对着缺口插。',ok:'轻轻拽一下线，插头不掉。',no:'写着 I/O 的口是 3 针的，别插错。两根线不分正负，但线皮别破，别碰到铁架。没买喇叭就跳过，屏幕照样能看。'},
-{c:11,t:'屏幕板和后盖一起锁住',d:'后盖从台面上方放下来，贴住面板背面。屏幕板从前面盖住方口，4 颗 M3×10 穿过去，一起锁住。',use:[['m3',4]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。4 颗先都拧上几圈，再轮流拧紧。',ok:'屏幕是正的，后盖贴着面板，按一按不晃。',no:'螺丝空转，是螺母没推到底。亚克力怕挤，螺丝贴紧就停。线别夹在后盖和面板中间。',
+{c:11,t:'接上测盐模块',d:'①两支探头的线，从后盖的长孔穿进来。\n②“自来水”插 TDS1，“净水”插 TDS2。\n③4 芯线一头插小绿板，另一头穿过铁架方口，插到屏幕板的 I2C 口。',svg:'tds',use:[['屏幕板送的 4 芯端子线',1]],turn:'不用拧，对着字插。',ok:'4 根线对着图看一遍：3V3 接 5V，IO21 接 RX，IO22 接 TX，GND 接 G。',no:'小绿板上标着 5V 的孔，要接屏幕板的 3V3。别用屏幕板的 UART 口，那个口和 USB 是共用的。先不插 USB。'},
+{c:11,t:'接上喇叭',d:'①喇叭的线穿过铁架的方口。\n②插头插进屏幕板背面的 SPEAKER 口。',svg:'spk',turn:'不用拧，插头对着缺口插。',ok:'轻轻拽一下线，插头不掉。',no:'写着 I/O 的口是 3 针的，别插错。两根线不分正负，但线皮别破，别碰到铁架。没买喇叭就跳过，屏幕照样能看。'},
+{c:11,t:'屏幕板和后盖一起锁住',d:'①后盖从台面上方放下来，贴住面板背面。\n②屏幕板从前面盖住方口。\n③4 颗 M3×10 从前面穿过去，拧进后盖里的螺母。\n④先都拧几圈，再轮流拧紧。',use:[['m3',4]],tool:'小十字螺丝刀',turn:'对着螺丝头看，顺时针。',ok:'屏幕是正的，后盖贴着面板，按一按不晃。',no:'螺丝空转，是螺母没推到底。亚克力怕挤，螺丝贴紧就停。线别夹在后盖和面板中间。',
  cam:[.55,.5,560,[325,20,425]],ghost:'X_Drain|X_Counter|X_Faucet|X_Tank|X_Hose|X_Angle|X_Tee|Tube_D4|Tube_E3|Tube_F2',a:[mv('Ref_BackCover|Ref_Speaker|X_TdsBoard|M3Nut',[0,.5,110],.2,1.4),mv('6_Screen|X_M3Nylon|Ref_LCD|Ref_Nice',[0,-120,0],1.8,1.3),sc('X_M3Plate',[0,-120,0],3.2,2.2)],lab:[['6_Screen','屏幕板'],['Ref_BackCover','后盖'],['X_M3Plate_2','M3×10 螺丝']]},
-{c:11,t:'插 USB、理好线',d:'转到背后。USB 从后盖侧面的缺口插进去，线和探头线一起，从台面右后的长孔下去。',use:[['USB 线和 5V 充电头',1],['扎带',3]],turn:'不用拧。',ok:'两根探头线跟着 USB 线走，没有搭在水管接头上。',no:'后盖一定要装，挡水。底下两个小孔是漏水时排水的，别堵。屏幕只负责提醒，不接水泵和阀。',
+{c:11,t:'插 USB、理好线',d:'①转到背后，USB 线从后盖侧面的缺口插进去。\n②USB 线和探头线一起，从台面右后的长孔往下走。\n③用扎带绑好。',use:[['USB 线和 5V 充电头',1],['扎带',3]],turn:'不用拧。',ok:'两根探头线跟着 USB 线走，没有搭在水管接头上。',no:'后盖一定要装，挡水。底下两个小孔是漏水时排水的，别堵。屏幕只负责提醒，不接水泵和阀。',
  cam:[Math.PI-.55,.75,620,[340,140,390]],ghost:'X_Drain|X_Counter|X_Faucet|X_Tank|X_Hose|X_Angle|X_Tee|X_RO|X_Mem|Fit_RO_|Ref_ClipRO|X_M4_RO|X_M4Nut_RO|Tube_D4|Tube_E3|Tube_F2|Tube_X',a:[mv('Ref_USB_Plug',[-60,0,0],.3,.9),gr('Tube_USB',1.1,1.6),gr('Tube_Tds_',1.1,1.8)],lab:[['Ref_BackCover','后盖，小孔对着喇叭'],[[376,140,396],'USB 线'],[[371,190,389],'探头线']]},
-{c:11,t:'开机看屏幕',d:'插上 5V 充电头。点最上面那排数字，再点“马上测一次”。最后点“设置”里的“试听”。',svg:'scr',turn:'不用拧，手指轻点屏幕就行。',ok:'“净水”比“自来水”小很多，脱盐率在 85% 以上。点“试听”能听到嘀嘀嘀。',no:'没有声音，看 SPEAKER 口插紧没有，“声音”是不是关着。写“没读到测盐探头”，查小绿板那 4 根线。写“可能插反了”，把两支探头的插头对调。画面倒了，或者颜色不对，点“设置”改。'},
+{c:11,t:'开机看屏幕',d:'①插上 5V 充电头，屏幕会亮。\n②点最上面那排数字，再点“马上测一次”。\n③点“设置”里的“试听”。',svg:'scr',turn:'不用拧，手指轻点屏幕就行。',ok:'“净水”比“自来水”小很多，脱盐率在 85% 以上。点“试听”能听到嘀嘀嘀。',no:'没有声音，看 SPEAKER 口插紧没有，“声音”是不是关着。写“没读到测盐探头”，查小绿板那 4 根线。写“可能插反了”，把两支探头的插头对调。画面倒了，或者颜色不对，点“设置”改。'},
 
-{c:12,t:'两个电源挂在高处',d:'先关水、拔电。水泵的黑色电源竖着绑在柜子侧板的高处，UV 的白色电源直接插在插座上。架子上不放电源。',use:[['水泵电源（黑色）',1],['UV 电源（白色）',1],['ST4.8×16 自攻螺丝（上次剩的）',2],['扎带',2]],tool:'十字螺丝刀',turn:'自攻螺丝对着看，顺时针，相距 4 cm，留 3 mm 别拧到底。扎带从螺丝头后面绕过去，再勒住电源。',ok:'电源托一托不往下滑。去机器的那根线朝下，垂一个弯再往上接，水就不会顺着线流进盒子。',no:'螺丝拧在侧板上，别拧后板，墙里可能有水管和电线。电源会发热，别盖住，也别放在水槽正下方会滴水的地方。',solo:1,temp:'X_Cabinet',
+{c:12,t:'两个电源挂在高处',d:'①先关水、拔电。\n②柜子侧板的高处，拧 2 颗自攻螺丝，相距 4 cm，留 3 mm 别拧到底。\n③扎带从螺丝头后面绕过去，勒住黑色电源。\n④白色电源直接插在插座上。',use:[['水泵电源（黑色）',1],['UV 电源（白色）',1],['ST4.8×16 自攻螺丝（上次剩的）',2],['扎带',2]],tool:'十字螺丝刀',turn:'自攻螺丝对着看，顺时针。',ok:'电源托一托不往下滑。去机器的那根线朝下，垂一个弯再往上接，水就不会顺着线流进盒子。',no:'螺丝拧在侧板上，别拧后板，墙里可能有水管和电线。电源会发热，别盖住，也别放在水槽正下方会滴水的地方。',solo:1,temp:'X_Cabinet',
  cam:[1.05,.16,780,[-110,405,350]],a:[mv('X_Cabinet_(Side|Strip)',[0,0,0],0,.1),sc('X_Cabinet_Screw',[80,0,0],.3,1.8),mv('X_Cabinet_Pump',[120,0,0],2.2,1.1),mv('X_Cabinet_Tie',[90,0,0],3.3,.9),mv('X_Cabinet_Plug',[70,0,0],4.3,.7),gr('X_Cabinet_LineAC',4.3,.8),mv('X_Cabinet_UV',[80,0,0],5.2,.8),gr('X_Cabinet_LineDC',5.2,1.6),gr('X_Cabinet_LineUV',5.9,1.6)],lab:[[[-150,530,470],'柜子侧板'],['X_Cabinet_Pump','水泵电源'],['X_Cabinet_Tie1','扎带'],['X_Cabinet_UV','UV 电源'],['X_Cabinet_Strip','插座（带漏电保护）'],[[-127,440,262],'去 24V 接线盒'],[[-70,366,292],'去 UV 小白盒']]},
-{c:12,t:'推进柜子',d:'确定一滴不漏，再推进柜子左边，压力桶放右边。',turn:'推的时候托住底盘，别拽水管，也别按台面。',ok:'后面的水管没有折住。插座在高处，插头干燥。',no:'装满水快 20 公斤，两个人抬。要拉出来修，先关水拔电。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
+{c:12,t:'推进柜子',d:'①再用纸巾擦一遍，确定一滴不漏。\n②两个人抬，推进柜子左边。\n③压力桶放右边。\n④开水，插电。',turn:'推的时候托住底盘，别拽水管，也别按台面。',ok:'后面的水管没有折住。插座在高处，插头干燥。',no:'装满水快 20 公斤，一个人别搬。要拉出来修，先关水拔电。',flow:['G1_','G2_','G3_','A_','B_','C1','C2','D1','D2','D3','E1','E2','E3','F1','F2'],all:1,
  cam:[-.4,.3,2100,[310,270,290]],temp:'X_Cabinet',a:[mv('X_Cabinet',[0,0,0],0,.1)],lab:[['X_Tank$','压力桶在右边'],['Ref_Gauge_YCDT60','平时约 0.5 MPa'],['X_TeeLever','出事先关这里'],['X_Cabinet_Pump','电源在高处']]},
-{c:12,t:'以后要记得的事',d:'一个月后，把 18 颗 M6 螺母再紧一遍，再用纸巾查一次漏。',turn:'对着螺母看，顺时针，紧到转不动。',ok:'5 μm 棉、1 μm 棉、后置炭：半年换。活性炭：一年换。RO 膜：两年换；屏幕提示脱盐率低，就提前换。到期时喇叭会响，点一下屏幕就停，第二天再提醒。换完在屏幕上点那一格，再点“我换好新的了”。',no:'出门几天，把三通球阀的小开关关上。',all:1,
+{c:12,t:'以后要记得的事',d:'一个月后，把 18 颗 M6 螺母再紧一遍，再用纸巾查一次漏。',turn:'对着螺母看，顺时针，紧到转不动。',ok:'5 μm 棉、1 μm 棉、后置炭：半年换。\n活性炭：一年换。\nRO 膜：两年换；屏幕提示脱盐率低，就提前换。\n到期时喇叭会响，点一下屏幕就停，第二天再提醒。\n换完在屏幕上点那一格，再点“我换好新的了”。',no:'出门几天，把三通球阀的小开关关上。',all:1,
  cam:[-.5,.3,1150,[195,150,240]],a:[],lab:[['LockNut_D1','一个月后再紧一遍'],['Ref_Bowl_PP5','半年'],['Ref_Bowl_EP','一年'],['Ref_Bowl_PP1','半年'],['Ref_T33','半年'],['X_ROTube','两年']]},
 ];
 const FIX=[['快接口滴水','关水拔电。按住小环拔出水管，切掉 1 cm 重新剪平，插到 15 mm 的线看不见。'],['螺纹接头滴水','拆下来，刮掉旧生料带，重缠 6～8 圈再拧。不要只是再使劲拧。'],['滤瓶口滴水','拧下瓶子，看黑胶圈有没有扭、有没有脏东西，擦干净、抹点清水再拧。'],['插电没有任何反应','先看水开了没有：没水，低压开关不让机器动。再看保险丝，最后看端子有没有松。'],['保险丝一插电就烧','拔电。先看二极管白圈是不是都朝正极，再看红线和黑线有没有碰到。没查出来之前别换新保险丝再试。'],['水泵响，但没有净水','看逆止阀箭头是不是朝下、废水比装了没有、膜有没有推到底。'],['压力表进了红色区','马上拔电。多半是废水管折住或废水比堵了。'],['水泵停不下来','压力桶蓝手柄开了没有？开着还停不下来，看高压和低压开关是不是装反了。'],['换了滤芯，屏幕还写该换了','点那一格，点“我换好新的了”，再点“换好了”，天数就从头算。'],['屏幕一直嘀嘀响','有东西该换了。点一下屏幕就停，第二天再响，换好新的才不响。嫌吵就点“设置”里的“声音”，换成小或者关。'],['屏幕上的天数不动','屏幕只在通电时算天数。充电头要一直插着。'],['屏幕上没有盐度数字','管子里没水时探头读不出来，先开龙头放水。还没有，看小绿板上的插头松了没有。'],['UV 绿灯不亮','龙头开大一点再看。还不亮，查白色插头插紧没有，再查水流方向。灯没亮的水先别直接喝。']];
@@ -236,6 +236,19 @@ const FIX=[['快接口滴水','关水拔电。按住小环拔出水管，切掉 
 // 平面图：认螺丝、生料带、插管、接线
 const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`,R=(x,y,w,h,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${o}/>`;
 const HOME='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';
+// 接线图的零件，照实物画：端子、开关、进水阀、插簧、母座、保险丝座
+const KIT={
+n:(x,y,k)=>`<circle cx="${x}" cy="${y}" r="13" class="af"/>`+T(x,y+6,k,'text-anchor="middle" class="b"'),
+w2:(x,y,up)=>R(x,y,71,36,'rx="5" class="wg n"')+[0,1].map(i=>R(x+7+i*33,y+(up?15:6),24,15,'rx="3" class="lv"')+R(x+11+i*33,y+(up?4:25),16,7,'rx="2" class="bk"')).join(''),
+v5:(x,y,red,right)=>R(x,y,48,170,`rx="6" class="wg n"${red?' style="fill:#ffb9ab"':''}`)+[0,1,2,3,4].map(i=>R(right?x+37:x+4,y+11+i*33,7,16,'rx="2" class="bk"')+R(right?x+7:x+16,y+7+i*33,25,24,'rx="3" class="lv"')).join(''),
+sw:(x,y,t,hi,left)=>{const q=left?x-14:x+62;return R(x+24,y+62,20,22,'rx="3" class="wh"')+(hi?R(x+24,y-16,20,22,'rx="3" class="wh"'):'')+R(q,y+16,20,8,'class="mt"')+R(q,y+44,20,8,'class="mt"')+`<circle cx="${x+34}" cy="${y+34}" r="34" class="bx"/>`+T(x+34,y+31,t,'text-anchor="middle" class="b"')+T(x+34,y+51,'开关','text-anchor="middle" class="s"')},
+va:(x,y)=>R(x+64,y+5,22,8,'class="mt"')+R(x+64,y+25,22,8,'class="mt"')+R(x+14,y-2,54,44,'rx="4" class="bk"')+R(x,y+40,88,32,'rx="7" class="wh"')+T(x+44,y+62,'进水阀','text-anchor="middle" class="b"'),
+sp:(x,y,c)=>R(x,y-8,28,16,`rx="4" class="${c}"`),
+jk:(x,y)=>R(x,y,64,40,'rx="9" class="bk"')+`<circle cx="${x+15}" cy="${y+20}" r="9" class="card"/><circle cx="${x+15}" cy="${y+20}" r="3" class="af"/>`+T(x+44,y+26,'母座','text-anchor="middle" class="s w"'),
+fu:(x,y)=>R(x,y,100,30,'rx="9" class="bx"')+R(x+22,y+8,56,14,'rx="5" class="mt"')+`<path d="M${x+34} ${y+15}h32" class="ln"/>`,
+p:(d,c,cur)=>`<path d="${d}" class="wr ${c}${cur?' cur':''}"/>`,
+old:(d,c)=>`<path d="${d}" class="wr ${c}" style="opacity:.3"/>`
+};
 const SVG={
 screws(){const k=3.6,row=[['M6×16 外六角','10 mm 扳手','装铁架 18 颗',6,16,4,10,'hex'],['ST4.8×16','十字刀','自攻，吊滤瓶盖 12 颗',4.8,16,3.7,9.5,'st'],['M5×25','十字刀 + 8 mm 扳手','装水泵 4 颗',5,25,4,9.5,'pan'],['M4','十字刀','×20 有 8 颗',4,20,2.6,8,'pan'],['M3','小十字刀','×10 金属 8 颗，×12 尼龙 4 颗',3,10,1.8,5.6,'pan']];
  let y=6,o='';row.forEach(([n,t,u,d,L,h,D,ty])=>{const H=D*k/2,cy=y+30,x=16,x2=x+h*k,x3=x2+L*k;let th='';for(let i=x2+4;i<x3-(ty==='st'?6:1);i+=ty==='st'?7:4)th+=`<path d="M${i} ${cy-d*k/2}l3 ${d*k}" class="ln"/>`;
@@ -272,6 +285,59 @@ tds(){const pin=(x,y,s,c)=>R(x,y,74,34,`rx="5" class="bx"`)+T(x+37,y+23,s,'text-
  row.forEach(([a,b,c],i)=>{const y=78+i*42;o+=`<path d="M98 ${y+17}H302" class="wr ${c==='y'?'k':c}" ${c==='y'?'style="stroke:#3b8ad8"':''}/>`+pin(24,y,a)+pin(302,y,b)});
  return o+R(150,82,100,26,'rx="5" class="wg"')+T(200,101,'5V 孔接 3V3','text-anchor="middle" class="s"')+`<path d="M24 256H376" class="ln"/>`+T(24,284,'两支探头插小绿板','class="b"')
  +R(24,298,150,40,'rx="7" class="bx"')+T(99,324,'自来水探头','text-anchor="middle" class="b"')+`<path d="M174 318h110" class="wr k"/>`+pin(284,301,'TDS1')+R(24,346,150,40,'rx="7" class="bx"')+T(99,372,'净水探头','text-anchor="middle" class="b"')+`<path d="M174 366h110" class="wr k"/>`+pin(284,349,'TDS2')},
+w39(){const C=(x,t,b)=>R(x,8,124,146,'rx="8" class="card"')+T(x+62,34,t,'text-anchor="middle" class="b"')+T(x+62,142,b,'text-anchor="middle" class="s"');
+ return C(8,'① 剥线','铜丝拧成一股')+`<path d="M16 86H66" class="wr r" style="stroke-width:13;stroke-linecap:butt"/><path d="M66 86H114" style="stroke:#c98a3c;stroke-width:6;fill:none"/><path d="M67 104v12M114 104v12M67 110H114" class="ln"/>`+T(90,68,'11 mm','text-anchor="middle" class="s a"')
+ +C(138,'② 掰开、塞','塞到底')+R(194,70,58,46,'rx="5" class="wg n"')+`<path d="M244 74L210 48" style="stroke:#ff8a2b;stroke-width:11;stroke-linecap:round"/><path d="M146 98H188" class="wr r" style="stroke-width:10;stroke-linecap:butt"/><path d="M188 98H222" style="stroke:#c98a3c;stroke-width:5"/>`
+ +C(268,'③ 压回去','拽一下，不掉')+R(324,70,58,46,'rx="5" class="wg n"')+`<path d="M332 76H374" style="stroke:#ff8a2b;stroke-width:11;stroke-linecap:round"/><path d="M276 98H326" class="wr r" style="stroke-width:10;stroke-linecap:butt"/>`
+ +R(8,162,384,230,'rx="8" class="card"')+T(24,190,'DC 母座，自己带着两根线','class="b"')
+ +R(22,212,84,48,'rx="6" class="bk"')+T(64,242,'黑色电源','text-anchor="middle" class="s w"')+KIT.p('M106 236H122','k')+R(122,225,34,22,'rx="3" class="mt"')+T(139,272,'先不插','text-anchor="middle" class="s bad"')
+ +KIT.p('M258 227C300 227 300 214 366 214','r')+KIT.p('M258 245C300 245 300 258 366 258','k')+KIT.jk(196,216)
+ +R(24,290,352,40,'rx="7" class="rd"')+T(200,316,'红线 ＝ 正极，下一步接保险丝','text-anchor="middle" class="b w"')+R(24,340,352,40,'rx="7" class="bk"')+T(200,366,'黑线 ＝ 负极，先放一边','text-anchor="middle" class="b w"')},
+w40(){return R(8,8,384,384,'rx="8" class="card"')
+ +KIT.old('M52 92V150','k')+T(64,148,'黑线先放着','class="s"')
+ +KIT.p('M84 70C124 70 160 130 160 84','r',1)+KIT.p('M193 84C193 130 226 73 262 73','r',1)+KIT.p('M362 73C392 73 392 300 340 300C306 300 303 290 303 262','r',1)+KIT.p('M270 262C270 312 190 274 134 274','r',1)
+ +KIT.jk(22,52)+KIT.w2(141,46)+T(176,36,'2 孔端子','text-anchor="middle" class="s"')+KIT.fu(262,58)+T(312,46,'保险丝座','text-anchor="middle" class="b"')+T(312,108,'2A 保险丝放里面','text-anchor="middle" class="s"')
+ +KIT.w2(251,224)+T(286,214,'2 孔端子','text-anchor="middle" class="s"')
+ +KIT.sw(30,226,'低压')+KIT.sp(104,274,'rd')+T(150,252,'空着，下一步用','class="s"')+T(30,330,'只有 1 个水管口','class="s"')
+ +KIT.n(312,136,1)+KIT.n(176,130,2)+KIT.n(352,240,3)+KIT.n(170,304,4)
+ +T(200,374,'母座红线 → 保险丝 → 低压开关','text-anchor="middle" class="a b"')},
+w41(){return R(8,8,384,384,'rx="8" class="card"')
+ +KIT.old('M140 70H160','r')+T(146,58,'上一步接的','class="s"')+T(256,58,'先空着','text-anchor="middle" class="s"')
+ +KIT.p('M140 98C184 98 184 150 184 198','r',1)+KIT.p('M260 98C217 98 217 150 217 198','r',1)
+ +KIT.sw(40,50,'低压')+`<g style="opacity:.45">${KIT.sp(112,70,'rd')}</g>`+KIT.sp(112,98,'rd')+KIT.sw(292,50,'高压',1,1)+KIT.sp(260,98,'rd')
+ +T(74,160,'1 个水管口','text-anchor="middle" class="s"')+T(326,160,'2 个水管口','text-anchor="middle" class="s"')
+ +KIT.w2(165,196,1)+T(200,254,'2 孔端子','text-anchor="middle" class="b"')
+ +KIT.n(142,214,1)+KIT.n(128,128,2)+KIT.n(272,128,3)
+ +`<path d="M24 276H376" class="ln"/>`+T(24,304,'两根插簧线，光线头都插进端子','class="b"')+T(24,332,'插片不分正负，插哪个都行')
+ +T(200,374,'低压开关 → 高压开关','text-anchor="middle" class="a b"')},
+w42(){return R(8,8,384,384,'rx="8" class="card"')
+ +KIT.old('M130 70H150','r')+T(136,58,'上一步接的','class="s"')
+ +KIT.p('M130 98C220 98 220 139 300 139','r',1)+KIT.p('M134 245C236 245 230 172 300 172','r',1)
+ +KIT.sw(30,50,'高压',1)+`<g style="opacity:.45">${KIT.sp(102,70,'rd')}</g>`+KIT.sp(102,98,'rd')+KIT.va(30,236)+KIT.sp(106,245,'rd')+T(124,271,'空着，下一步接黑线','class="s"')
+ +KIT.v5(300,120,1)+T(324,106,'红堆','text-anchor="middle" class="b"')+T(324,84,'5 孔端子','text-anchor="middle" class="s"')+T(318,312,'下面 3 个孔先空着','text-anchor="middle" class="s"')
+ +KIT.n(282,100,1)+KIT.n(164,126,2)+KIT.n(164,222,3)
+ +T(24,342,'4.8 的小插簧接开关，6.3 的大插簧接阀','class="s"')
+ +T(200,374,'高压开关 → 红堆 → 进水阀','text-anchor="middle" class="a b"')},
+w43(){return R(8,8,384,384,'rx="8" class="card"')
+ +KIT.old('M94 78H130','r')+T(134,83,'红线接过了','class="s"')
+ +KIT.p('M94 96C210 96 210 139 300 139','k',1)+KIT.p('M134 265C240 265 232 172 300 172','k',1)
+ +KIT.jk(30,68)+KIT.va(30,236)+`<g style="opacity:.45">${KIT.sp(106,245,'rd')}</g>`+KIT.sp(106,265,'bk')+T(112,228,'红的接过了','class="s"')
+ +KIT.v5(300,120)+T(324,106,'黑堆','text-anchor="middle" class="b"')+T(324,84,'另一个 5 孔端子','text-anchor="middle" class="s"')+T(318,312,'下面 3 个孔先空着','text-anchor="middle" class="s"')
+ +KIT.n(282,100,1)+KIT.n(150,132,2)+KIT.n(164,290,3)
+ +T(200,344,'红堆和黑堆，不能用线直接连','text-anchor="middle" class="bad"')
+ +T(200,374,'黑线都进黑堆','text-anchor="middle" class="a b"')},
+w44(){const D=y=>`<path d="M78 ${y}H322" style="stroke:#8b979b;stroke-width:4"/>`+R(150,y-13,100,26,'rx="4" class="bk"')+R(162,y-13,15,26,'class="wh"');
+ return R(8,8,384,384,'rx="8" class="card"')+['M80 77H116','M80 110H116'].map(d=>KIT.old(d,'r')).join('')+['M320 77H284','M320 110H284'].map(d=>KIT.old(d,'k')).join('')
+ +KIT.v5(30,58,1,1)+KIT.v5(322,58)+T(54,44,'红堆','text-anchor="middle" class="b"')+T(346,44,'黑堆','text-anchor="middle" class="b"')+T(200,98,'前面接好的','text-anchor="middle" class="s"')+T(200,148,'第 3 孔留给水泵','text-anchor="middle" class="s a"')+D(176)+D(209)
+ +`<path d="M169 262V228" class="ar" style="stroke-width:4"/><path d="M161 237L169 227L177 237" class="ar" style="stroke-width:4"/>`+T(186,258,'白圈在这头，朝红堆','class="b a"')
+ +`<path d="M24 276H376" class="ln"/>`+T(24,304,'✗ 白圈朝黑堆：一插电就烧保险丝','class="bad"')+T(24,336,'数一数：红堆 4 根，黑堆 4 根','class="b"')
+ +T(200,374,'两只的白圈都朝红堆','text-anchor="middle" class="a b"')},
+w45(){const P=(x,y)=>R(x,y-9,16,18,'class="bk"')+R(x+16,y-6,20,12,'class="mt"'),ar=(x,y)=>`<path d="M${x} ${y}h22M${x+14} ${y-7}l8 7l-8 7" class="ar" style="stroke-width:4"/>`;
+ return R(8,8,384,172,'rx="8" class="card"')+T(24,38,'黑的插黑的：管水泵','class="b"')+R(24,68,92,54,'rx="6" class="bk"')+T(70,101,'黑色电源','text-anchor="middle" class="s w"')+KIT.p('M116 95H134','k')+P(134,95)+ar(176,95)
+ +KIT.p('M270 86C300 86 300 74 330 74H372','r')+KIT.p('M270 104C300 104 300 116 330 116H372','k')+KIT.jk(208,75)+T(240,142,'DC 母座','text-anchor="middle" class="s"')+T(336,142,'刚接好的线','text-anchor="middle" class="s"')
+ +R(8,188,384,204,'rx="8" class="card"')+T(24,218,'白的插白的：管 UV 灯','class="b"')+R(32,236,10,16,'class="mt"')+R(56,236,10,16,'class="mt"')+R(18,250,64,62,'rx="8" class="wh"')+T(50,278,'白色','text-anchor="middle" class="s"')+T(50,297,'电源','text-anchor="middle" class="s"')+`<path d="M82 280H112" style="stroke:#aeb9be;stroke-width:5"/>`+R(112,271,16,18,'class="wh"')+R(128,274,20,12,'class="mt"')+ar(154,280)
+ +R(184,262,46,36,'rx="8" class="wh"')+`<circle cx="196" cy="280" r="8" class="bk"/>`+T(207,324,'线尾插座','text-anchor="middle" class="s"')+`<path d="M230 280H252M306 280H322" style="stroke:#aeb9be;stroke-width:5"/>`+R(252,262,54,36,'rx="5" class="wh"')+`<circle cx="279" cy="280" r="6" style="fill:#2fa84f"/>`+T(279,324,'小白盒','text-anchor="middle" class="s"')+R(322,262,62,36,'rx="8" class="mt"')+T(353,286,'UV 灯','text-anchor="middle" class="s b"')
+ +T(200,368,'墙上的插座，现在都先不插','text-anchor="middle" class="bad b"')},
 pump(){const C=(x,t,b)=>R(x,8,124,146,'rx="8" class="card"')+T(x+62,34,t,'text-anchor="middle" class="b"')+T(x+62,142,b,'text-anchor="middle" class="s"');
  const W=(y,c,t)=>R(196,y,170,34,`rx="5" class="wg ${c}"${c?'':' style="fill:#ffb9ab"'}`)+[0,1,2,3,4].map(i=>R(203+i*33,y+5,24,15,'rx="3" class="lv"')+R(207+i*33,y+24,16,7,'rx="2" class="bk"')).join('')+T(196,y-9,t,'class="b"');
  const old=(y,c)=>[1,2,3,4].map(i=>`<path d="M${215+i*33} ${y+36}v22" class="wr ${c}" style="opacity:.32"/>`).join('');
@@ -281,24 +347,8 @@ pump(){const C=(x,t,b)=>R(x,8,124,146,'rx="8" class="card"')+T(x+62,34,t,'text-a
  +R(8,162,384,230,'rx="8" class="card"')
  +R(24,196,84,26,'rx="5" class="bk"')+R(32,220,68,110,'rx="6" class="bk"')+R(32,246,68,42,'class="wh"')+T(66,273,'水泵','text-anchor="middle" class="b"')
  +W(192,'','红堆（正极端子）')+W(304,'n','黑堆（负极端子）')+old(192,'r')+old(304,'k')
- +`<path d="M102 306C150 306 128 262 176 262C206 262 215 254 215 230" class="wr r cur"/><path d="M102 320C140 320 130 368 176 368C206 368 215 362 215 342" class="wr k cur"/>`
- +T(306,268,'浅色的前面已接好','text-anchor="middle" class="s"')+T(200,386,'红线进红堆，黑线进黑堆','text-anchor="middle" class="a b"')},
-wire(n){const W=[[2,'M102 107C124 107 106 47 128 47','r'],[2,'M222 47H262','r'],[2,'M262 47H290','r'],[3,'M352 64V98','r'],[3,'M352 98V132','r'],[4,'M300 176C300 196 270 200 262 212','r'],[4,'M246 238C262 262 292 262 312 270','r'],[5,'M312 306C290 320 262 320 246 334','k'],[5,'M56 126C56 190 128 230 122 300S130 346 140 346','k'],[6,'M178 238V334','d'],[6,'M210 238V334','d'],[8,'M160 240C150 256 60 236 60 268','r'],[8,'M60 308C60 352 100 356 140 354','k']];
- const on=n>=8;let o='';
- const bx=(x,y,w,h,a,b,c='')=>R(x,y,w,h,`rx="7" class="bx ${c}"`)+T(x+w/2,y+h/2+(b?-2:6),a,'text-anchor="middle" class="b"')+(b?T(x+w/2,y+h/2+16,b,'text-anchor="middle" class="s"'):'');
- if(n===1)return R(8,8,384,384,'rx="8" class="card"')+T(24,42,'电源标签上找这个图','class="b"')+`<circle cx="200" cy="122" r="16" class="af"/><path d="M226 96a36 36 0 1 0 0 52" class="ar k"/><path d="M60 122h100M216 122h124" class="ar k" style="stroke-width:5"/>`+T(60,108,'−','class="big"')+T(326,108,'＋','class="big a"')+T(200,186,'＋ 连着中间的圆点：里面是正极','text-anchor="middle"')
-  +R(70,232,260,86,'rx="10" class="bx"')+`<circle cx="110" cy="275" r="22" class="card"/><circle cx="110" cy="275" r="6" class="af"/>`+R(210,248,48,54,'rx="4" class="rd"')+R(270,248,48,54,'rx="4" class="bk"')+T(234,284,'＋','text-anchor="middle" class="w big"')+T(294,284,'−','text-anchor="middle" class="w big"')+T(160,281,'DC 母座','text-anchor="middle" class="b"')+T(234,346,'接红线','text-anchor="middle" class="a b"')+T(294,346,'接黑线','text-anchor="middle" class="b"')+T(200,376,'这一步先不插电','text-anchor="middle" class="bad"');
- if(n===7)return R(8,8,384,384,'rx="8" class="card"')+T(24,42,'两套电，各走各的','class="b"')+bx(24,70,120,54,'UV 电源','白色插头')+bx(210,70,150,54,'小白盒','灯线上自带，有绿灯')+bx(210,156,150,48,'UV 灯')+`<path d="M144 97h66M285 124v32" class="wr k cur"/>`+`<path d="M24 226h352" class="ln"/>`+bx(24,250,120,54,'水泵电源','黑色')+bx(210,250,150,54,'24V 接线盒','泵、阀、开关')+`<path d="M144 277h66" class="wr r cur"/>`+T(200,346,'都插在高处的漏保插座上','text-anchor="middle" class="a b"')+T(200,374,'水试好之前先不插','text-anchor="middle" class="bad"');
- o+=W.filter(w=>w[0]<=n).map(w=>w[2]==='d'?`<path d="${w[1]}" class="wr k${w[0]===n?' cur':''}"/>`:`<path d="${w[1]}" class="wr ${w[2]}${w[0]===n?' cur':on?' live':''}"/>`).join('');
- o+=bx(14,14,88,52,'24V','电源','ghost')+`<path d="M56 66v22" class="wr k"/>`+bx(14,88,88,38,'DC 母座')+T(108,126,'＋','class="a b"')+T(34,143,'−','class="b"')
- +bx(128,30,94,34,'保险丝 2A','','')+bx(290,30,100,34,'低压开关')+bx(290,132,100,44,'高压开关','','')
- +(n>=2?R(240,38,30,18,'rx="4" class="wg"'):'')+(n>=3?R(343,90,18,26,'rx="4" class="wg"'):'')
- +R(140,212,126,28,'rx="6" class="wg'+(n<4?' ghost':'')+'"')+T(203,232,'正极端子','text-anchor="middle" class="b"')
- +R(140,334,126,28,'rx="6" class="wg n'+(n<5?' ghost':'')+'"')+T(203,354,'负极端子','text-anchor="middle" class="b"')
- +bx(12,268,96,40,'水泵',n<8?'后接':'',n<8?'ghost':'')+bx(296,268,94,40,'进水阀');
- if(n>=6)for(const x of [178,210])o+=R(x-9,268,18,40,'rx="3" class="bk"')+R(x-9,274,18,7,'class="wh"');
- if(n>=6)o+=T(194,326,'','')+T(226,284,'白圈朝','class="s"')+T(226,302,'正极','class="s"');
- return o+T(200,388,{2:'只接红色这几根',3:'两个插片不分正负',4:'水泵先不接',5:'黑线都到负极端子',6:'两只白圈都朝上',8:'两个端子各 5 根线'}[n]||'','text-anchor="middle" class="a b"')}
+ +`<path d="M102 306C150 306 128 262 176 262C206 262 215 254 215 230" class="wr r cur"/><path d="M102 320C140 320 130 360 176 360C206 360 215 356 215 342" class="wr k cur"/>`
+ +T(306,268,'浅色的前面已接好','text-anchor="middle" class="s"')+T(200,386,'红线进红堆，黑线进黑堆','text-anchor="middle" class="a b"')}
 };
 
 </script>
